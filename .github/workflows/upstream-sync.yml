@@ -22,7 +22,10 @@ concurrency:
 
 env:
   UPSTREAM: https://github.com/shadcn-labs/editorcn.git
-  SYNC_BRANCH: upstream-main
+  # The branch to sync: `main` on schedule, or the branch a manual run starts
+  # from (handy for trying the workflow on a scratch branch).
+  BASE: ${{ github.ref_name }}
+  SYNC_BRANCH: ${{ github.ref_name == 'main' && 'upstream-main' || format('upstream-main-{0}', github.ref_name) }}
 
 jobs:
   sync:
@@ -41,7 +44,7 @@ jobs:
           git fetch --no-tags upstream main
           behind=$(git rev-list --count HEAD..upstream/main)
           echo "behind=$behind" >> "$GITHUB_OUTPUT"
-          echo "Upstream main is $behind commit(s) ahead of main."
+          echo "Upstream main is $behind commit(s) ahead of $BASE."
 
       - name: Push upstream main to the sync branch
         if: steps.fetch.outputs.behind != '0'
@@ -118,7 +121,7 @@ jobs:
         run: |
           body="$RUNNER_TEMP/body.md"
           {
-            echo "Merges $BEHIND new commit(s) from [shadcn-labs/editorcn](https://github.com/shadcn-labs/editorcn) into \`main\`."
+            echo "Merges $BEHIND new commit(s) from [shadcn-labs/editorcn](https://github.com/shadcn-labs/editorcn) into \`$BASE\`."
             echo ""
             echo "## Merge"
             echo ""
@@ -131,7 +134,7 @@ jobs:
               echo ""
               echo "$CONFLICTS" | sed 's/^/- `/; s/$/`/'
               echo ""
-              echo "Resolve them locally: \`git fetch origin && git checkout main && git merge origin/$SYNC_BRANCH\`."
+              echo "Resolve them locally: \`git fetch origin && git checkout $BASE && git merge origin/$SYNC_BRANCH\`."
             fi
             echo ""
             cat "$RUNNER_TEMP/report.md"
@@ -141,13 +144,13 @@ jobs:
           # GitHub caps PR bodies at 65536 characters.
           if [ "$(wc -c < "$body")" -gt 60000 ]; then
             head -c 60000 "$body" > "$body.cut"
-            printf '\n\n… (cut; run `node scripts/upstream-report.ts main origin/%s` for the full list)\n' "$SYNC_BRANCH" >> "$body.cut"
+            printf '\n\n… (cut; run `node scripts/upstream-report.ts %s origin/%s` for the full list)\n' "$BASE" "$SYNC_BRANCH" >> "$body.cut"
             mv "$body.cut" "$body"
           fi
           title="Sync upstream shadcn-labs/editorcn ($BEHIND commits)"
-          existing=$(gh pr list --head "$SYNC_BRANCH" --base main --state open --json number --jq '.[0].number')
+          existing=$(gh pr list --head "$SYNC_BRANCH" --base "$BASE" --state open --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
             gh pr edit "$existing" --title "$title" --body-file "$body"
           else
-            gh pr create --head "$SYNC_BRANCH" --base main --title "$title" --body-file "$body"
+            gh pr create --head "$SYNC_BRANCH" --base "$BASE" --title "$title" --body-file "$body"
           fi
