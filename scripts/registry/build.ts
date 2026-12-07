@@ -31,6 +31,8 @@ import {
 import { discover, readText, root, sharedHomes } from "./discover.ts";
 import { registryCatalog, registryItem, serialize } from "./emit.ts";
 import { isScript, scanImports } from "./imports.ts";
+import { verifySvelte } from "./svelte-verify.ts";
+import { buildSvelteRegistry, svelteDir } from "./svelte.ts";
 import { mergeThemes, readTheme } from "./theme.ts";
 import { transform } from "./transform.ts";
 import type { BuiltItem, Item } from "./types.ts";
@@ -191,7 +193,9 @@ for (const file of baseContentFiles()) {
   writeFileSync(resolve(liveContentDir, file), liveContentCss(file));
 }
 
-const errors = verify(target);
+const svelte = buildSvelteRegistry();
+
+const errors = [...verify(target), ...verifySvelte(resolve(target, svelteDir))];
 if (errors.length > 0) {
   console.error(`Registry verification failed with ${errors.length} error(s):`);
   for (const error of errors) {
@@ -202,4 +206,7 @@ if (errors.length > 0) {
 
 console.log(
   `Built and verified ${discovered.length} registry items for ${bases.length} bases and ${presetNames().length} presets in ${outDir}`
+);
+console.log(
+  `Built and verified ${svelte.count} shadcn-svelte registry items for ${presetNames().length} presets in ${svelte.dir}`
 );

@@ -1,0 +1,1885 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry.json",
+  "homepage": "https://www.rtecn.space",
+  "items": [
+    {
+      "description": "A toolbar-style rich text editor built on Tiptap with shadcn/ui tokens.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-bubble-menu@>=3.0.0 <4",
+        "@tiptap/extension-character-count@>=3.0.0 <4",
+        "@tiptap/extension-color@>=3.0.0 <4",
+        "@tiptap/extension-highlight@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-subscript@>=3.0.0 <4",
+        "@tiptap/extension-superscript@>=3.0.0 <4",
+        "@tiptap/extension-text-align@>=3.0.0 <4",
+        "@tiptap/extension-text-style@>=3.0.0 <4",
+        "@tiptap/extension-underline@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4",
+        "bits-ui@^2.0.0",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0",
+        "tailwind-variants@>=3.2.2 <5"
+      ],
+      "files": [
+        {
+          "target": "editor/bubble-menu/bubble-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/bubble-menu/color-selector.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/bubble-menu/text-buttons.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/align-center.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/align-justify.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/align-left.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/align-right.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/blockquote.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/bold.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/bullet-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/clear-formatting.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/code-block.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/code.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/command-control.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/control.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/controls.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h1.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h2.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h3.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h4.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h5.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/h6.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/highlight.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/hr.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/italic.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/link-control.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/ordered-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/redo.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/strikethrough.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/subscript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/superscript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/underline.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/undo.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/unlink.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/editor.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/extensions/link.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/footer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/icon-types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/icons.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/toggle.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/tooltip-host.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/tooltip.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/rich-text-editor.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/toolbar/controls-group.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/toolbar/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/button-group.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/color-swatch.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/dropdown-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/dropdown.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/merge-props.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/overlay.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "editor",
+      "title": "Rich Text Editor",
+      "type": "registry:component"
+    },
+    {
+      "description": "A Notion-style block editor built on Tiptap with shadcn/ui tokens.",
+      "devDependencies": [
+        "@floating-ui/dom@^1.6.0",
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-bubble-menu@>=3.0.0 <4",
+        "@tiptap/extension-color@>=3.0.0 <4",
+        "@tiptap/extension-drag-handle@>=3.0.0 <4",
+        "@tiptap/extension-highlight@>=3.0.0 <4",
+        "@tiptap/extension-image@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-table-cell@>=3.0.0 <4",
+        "@tiptap/extension-table-header@>=3.0.0 <4",
+        "@tiptap/extension-table-row@>=3.0.0 <4",
+        "@tiptap/extension-table@>=3.0.0 <4",
+        "@tiptap/extension-task-item@>=3.0.0 <4",
+        "@tiptap/extension-task-list@>=3.0.0 <4",
+        "@tiptap/extension-text-align@>=3.0.0 <4",
+        "@tiptap/extension-text-style@>=3.0.0 <4",
+        "@tiptap/extension-underline@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4",
+        "@tiptap/suggestion@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "block-editor/block-editor.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bottom-bar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/align-selector.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/bubble-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/color-group.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/color-selector.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/link-selector.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/node-selector.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/text-buttons.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/bubble-menu/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/editor.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/drag-handle.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/extensions/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/extensions/slash-command/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/extensions/slash-command/slash-command.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/extensions/slash-command/suggestion-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/extensions/slash-command/suggestion.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/dropdown-arrow-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/icon-types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/icons.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/button-group.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/color-swatch.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/dropdown-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/dropdown.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/merge-props.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/overlay.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/slash-menu-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/slash-menu-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/slash-menu-search-input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/slash-menu-search.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/slash-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "block-editor",
+      "title": "Block Editor",
+      "type": "registry:component"
+    },
+    {
+      "description": "Info, tip, warning, danger, and note boxes that hold rich content. Switch the type or remove the callout from its icon menu, insert one from a toolbar button, or type > [!NOTE] to create one. Round-trips as GitHub alert syntax in markdown.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/callout/callout-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/callout/view.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "callout",
+      "title": "Callout",
+      "type": "registry:component"
+    },
+    {
+      "description": "A Notion-style code block with Shiki syntax highlighting, a searchable language menu, copy, wrap toggle, captions, Prettier formatting, and a live Mermaid diagram preview. Code stays editable in the editor, so undo and collaboration keep working.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-code-block@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "mermaid@^11.0.0",
+        "prettier@^3.0.0",
+        "shiki@^4.0.0",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/code-block/actions-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/language-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/languages.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/mermaid-preview.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/search-input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/search-list.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/code-block/view.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "code-block",
+      "title": "Code Block",
+      "type": "registry:component"
+    },
+    {
+      "description": "Insert Unicode emoji by :shortcode:, from an inline suggestion list that searches names and keywords, or from a toolbar picker with categories, search, recents, and skin tones.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/suggestion@>=3.27.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/data.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/emoji-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/picker-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/picker-menu.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/picker.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/suggestion.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/emoji/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "emoji",
+      "title": "Emoji",
+      "type": "registry:component"
+    },
+    {
+      "description": "A Notion-style image placeholder node that lets you upload or embed an image by URL, with a resizable image node view and its own toolbar button.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-image@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/image-placeholder-node.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/image.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/image.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/image-placeholder/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tabs-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tabs-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tabs-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tabs-trigger.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tabs.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "image-placeholder",
+      "title": "Image Placeholder",
+      "type": "registry:component"
+    },
+    {
+      "description": "Load, store, and paste markdown. Wraps the official Tiptap markdown extension so editor.getMarkdown() and contentType: \"markdown\" work, adds an opt-in pasteMarkdown option, and ships a toolbar button to import, export, or copy markdown.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/markdown@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/markdown/files.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/markdown/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/markdown/slash-command-items.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/markdown/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "markdown",
+      "title": "Markdown",
+      "type": "registry:component"
+    },
+    {
+      "description": "An @ picker that inserts inline mention nodes with a stable id and label. Items load from a sync or async source with debounce, loading and empty states, and keyboard navigation. Backspace removes the whole mention.",
+      "devDependencies": [
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-mention@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/suggestion@>=3.27.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mention/default-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mention/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mention/mention-list.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mention/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mention/suggestion.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "mention",
+      "title": "Mention",
+      "type": "registry:component"
+    },
+    {
+      "description": "A Mermaid diagram block that shows just the diagram, with hover actions to copy, edit and delete. Edit opens a split code and live preview editor with Apply and Cancel, and the preview re-renders 300ms after you stop typing, following light and dark mode. Insert one from the slash menu as \"Diagram\". Mermaid is loaded on first use, and the source round-trips as a fenced mermaid block in markdown.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "mermaid@^11.0.0",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/card.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/diagrams.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/preview.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/render.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/use-copy.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/mermaid/view.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "mermaid",
+      "title": "Mermaid",
+      "type": "registry:component"
+    },
+    {
+      "description": "Cleans HTML pasted from Google Docs, Notion, Word, and web pages. Strips classes, ids, fonts, and colors, keeps bold, italic, underline, and links, turns Word list paragraphs into real nested lists, and drops empty paragraphs.",
+      "devDependencies": [
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/paste-cleanup/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "paste-cleanup",
+      "title": "Paste Cleanup",
+      "type": "registry:component"
+    },
+    {
+      "description": "A table node with a toolbar that inserts tables from a grid-size picker, lets you add or delete rows and columns, merge and split cells, toggle the header row, and manage rows and columns from hover context handles. Columns are resizable.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-table-cell@>=3.0.0 <4",
+        "@tiptap/extension-table-header@>=3.0.0 <4",
+        "@tiptap/extension-table-row@>=3.0.0 <4",
+        "@tiptap/extension-table@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/actions.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/table-action-items.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/table-hover-overlay.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/table/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "table",
+      "title": "Table",
+      "type": "registry:component"
+    },
+    {
+      "description": "A Notion-style collapsible section that holds any block content, including other toggles. Click the triangle to collapse or expand, insert one from the slash menu or by typing +++ on an empty line, and press Enter in the title to jump into the content. The open state is saved with the document and native details HTML keeps it working in the static renderer without JavaScript.",
+      "devDependencies": [
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-details@>=3.24.0 <4",
+        "@tiptap/extension-gapcursor@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/toggle/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/toggle/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/toggle/style.css",
+          "type": "registry:component"
+        }
+      ],
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:component"
+    }
+  ],
+  "name": "editorcn"
+}
