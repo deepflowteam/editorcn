@@ -1,0 +1,68 @@
+{
+  "name": "@editorcn/extensions-svelte",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Svelte port of @editorcn/extensions: callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts",
+    "./core/*": "./src/core/*",
+    "./ui": "./src/ui/index.ts",
+    "./ui/*": "./src/ui/*",
+    "./ui/theme.css": "./src/ui/theme.css"
+  },
+  "scripts": {
+    "playground": "vite",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.6",
+    "@lucide/svelte": "^1.88.0",
+    "@tiptap/extension-details": "^3.33.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@editorcn/config": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.1.18",
+    "@testing-library/svelte": "^5.4.2",
+    "@tiptap/core": "^3.30.5",
+    "@tiptap/extension-code-block": "^3.30.5",
+    "@tiptap/extension-color": "^3.30.5",
+    "@tiptap/extension-highlight": "^3.30.5",
+    "@tiptap/extension-image": "^3.30.5",
+    "@tiptap/extension-link": "^3.30.5",
+    "@tiptap/extension-list": "^3.30.5",
+    "@tiptap/extension-mention": "^3.32.0",
+    "@tiptap/extension-placeholder": "^3.30.5",
+    "@tiptap/extension-table": "^3.30.5",
+    "@tiptap/extension-table-cell": "^3.30.5",
+    "@tiptap/extension-table-header": "^3.30.5",
+    "@tiptap/extension-table-row": "^3.30.5",
+    "@tiptap/extension-text-align": "^3.30.5",
+    "@tiptap/extension-text-style": "^3.30.5",
+    "@tiptap/markdown": "3.30.5",
+    "@tiptap/pm": "^3.30.5",
+    "@tiptap/starter-kit": "^3.30.5",
+    "@tiptap/suggestion": "^3.30.5",
+    "happy-dom": "^21.0.4",
+    "mermaid": "^11.17.2",
+    "prettier": "^3.9.10",
+    "shiki": "^4.4.3",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "^1.3.4",
+    "typescript": "catalog:",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@tiptap/core": ">=3.0.0 <4",
+    "@tiptap/pm": ">=3.0.0 <4",
+    "svelte": "^5.33.0"
+  }
+}
