@@ -36,7 +36,7 @@ Import each extension's CSS from the React package (`@editorcn/extensions/<name>
 ### shadcn-svelte registry
 
 ```bash
-npx shadcn-svelte@latest add https://www.rtecn.space/r/svelte/callout.json
+npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/callout.json
 ```
 
 The files install under your `components` alias (`extensions/callout/…`) and only use relative imports, so any alias setup works. Each item also adds its CSS (`style.css` next to the code) and its animations to your stylesheet. Presets: `r/svelte/presets/<compact|sharp|soft>/callout.json`.

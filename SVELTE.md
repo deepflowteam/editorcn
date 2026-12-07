@@ -20,10 +20,10 @@ Each package's README covers its API and its differences from React.
 Install from the registry:
 
 ```bash
-npx shadcn-svelte@latest add https://www.rtecn.space/r/svelte/editor.json
+npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/editor.json
 ```
 
-The registry is generated into `apps/web/public/r/svelte/`. Until this fork deploys its own site, serve that folder from any static host and use that URL instead.
+The registry is generated into `apps/web/public/r/svelte/` and served straight from this repository's `main` branch, so a push publishes it. For presets use `…/r/svelte/presets/<compact|sharp|soft>/<name>.json`. If the fork gets its own site, serve the same folder there and update the URLs.
 
 ## Keeping up with upstream
 

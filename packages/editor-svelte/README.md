@@ -56,7 +56,7 @@ In the CSS file that imports `tailwindcss`, import the theme and add the package
 ### shadcn-svelte registry
 
 ```bash
-npx shadcn-svelte@latest add https://www.rtecn.space/r/svelte/editor.json
+npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/editor.json
 ```
 
 The files install under your `components` alias (`editor/…`) and only use relative imports, so any alias setup works. Each item also adds its CSS (`style.css` next to the code) and its animations to your stylesheet. Presets: `r/svelte/presets/<compact|sharp|soft>/editor.json`.
