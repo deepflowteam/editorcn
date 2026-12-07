@@ -105,7 +105,12 @@ export const inlinePresetClasses = (
   label: string,
   slots: Map<string, string> = loadPreset(defaultPreset)
 ) => {
-  const radix = label.replaceAll("\\", "/").includes("/primitives/radix/");
+  const path = label.replaceAll("\\", "/");
+  // bits-ui (behind the Svelte packages' primitives) marks state with
+  // data-state like Radix.
+  const radix =
+    path.includes("/primitives/radix/") ||
+    (path.endsWith(".svelte") && path.includes("/primitives/"));
   return content.replaceAll(slotToken, (slot) => {
     const classes = slots.get(slot);
     if (classes === undefined) {
