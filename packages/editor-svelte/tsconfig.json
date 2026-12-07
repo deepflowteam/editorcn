@@ -1,0 +1,11 @@
+{
+  "extends": "@editorcn/config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": [],
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.svelte", "playground/**/*.ts", "playground/**/*.svelte"],
+  "exclude": ["node_modules", "dist"]
+}
