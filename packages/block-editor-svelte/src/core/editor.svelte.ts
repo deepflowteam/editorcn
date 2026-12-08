@@ -54,11 +54,15 @@ export const useEditorState = <T>(
     if (!editor) {
       return;
     }
-    // Editor events fire synchronously inside whatever triggered them, often
-    // another effect (mounting the view, for one). `untrack` keeps that effect
-    // from depending on `version`, which would make it re-run forever.
+    // Editor events fire synchronously inside whatever triggered them: often
+    // another effect (mounting the view, for one), or a block tearing down a
+    // focused editor, which blurs it. Writing inside `untrack` keeps such an
+    // effect from depending on `version`, which would make it re-run forever,
+    // and lets the write happen while a block is updating.
     const update = () => {
-      version = untrack(() => version) + 1;
+      untrack(() => {
+        version += 1;
+      });
     };
     // `update` covers `setEditable`. `mount`/`unmount` matter too: an editor
     // reports itself destroyed until its view is mounted.

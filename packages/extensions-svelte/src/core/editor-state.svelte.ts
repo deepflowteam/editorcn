@@ -37,7 +37,9 @@ const useEditorVersion = (getEditor: () => Editor | null | undefined) => {
       return;
     }
     const bump = () => {
-      version = untrack(() => version) + 1;
+      untrack(() => {
+        version += 1;
+      });
     };
     const events = [
       "transaction",
@@ -104,7 +106,9 @@ export const useEditable = (
       return;
     }
     const observer = new MutationObserver(() => {
-      mutations = untrack(() => mutations) + 1;
+      untrack(() => {
+        mutations += 1;
+      });
     });
     observer.observe(dom, {
       attributeFilter: ["contenteditable"],
