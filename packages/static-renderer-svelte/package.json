@@ -1,0 +1,52 @@
+{
+  "name": "@editorcn/static-renderer-svelte",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Svelte port of @editorcn/static-renderer: read-only rendering for content from the editor and block editor.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "playground": "vite",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0",
+    "xss": "^1.0.17"
+  },
+  "devDependencies": {
+    "@editorcn/config": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.1.18",
+    "@testing-library/svelte": "^5.4.2",
+    "@tiptap/core": "^3.30.5",
+    "@tiptap/extension-highlight": "^3.30.5",
+    "@tiptap/extension-image": "^3.30.5",
+    "@tiptap/extension-list": "^3.30.5",
+    "@tiptap/extension-subscript": "^3.30.5",
+    "@tiptap/extension-superscript": "^3.30.5",
+    "@tiptap/extension-table": "^3.30.5",
+    "@tiptap/extension-text-align": "^3.30.5",
+    "@tiptap/extension-text-style": "^3.30.5",
+    "@tiptap/pm": "^3.30.5",
+    "@tiptap/starter-kit": "^3.30.5",
+    "@tiptap/static-renderer": "^3.30.5",
+    "happy-dom": "^21.0.4",
+    "shiki": "^4.4.3",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@tiptap/core": ">=3.21.0 <4",
+    "@tiptap/pm": ">=3.21.0 <4",
+    "@tiptap/static-renderer": ">=3.21.0 <4",
+    "svelte": "^5.33.0"
+  }
+}
