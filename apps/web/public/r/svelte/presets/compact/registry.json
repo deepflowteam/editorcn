@@ -155,6 +155,22 @@
           "type": "registry:component"
         },
         {
+          "target": "editor/controls/twitter-control.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/twitter-embed.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/twitter-node-view.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/twitter-widgets.ts",
+          "type": "registry:component"
+        },
+        {
           "target": "editor/controls/underline.svelte",
           "type": "registry:component"
         },
@@ -164,6 +180,18 @@
         },
         {
           "target": "editor/controls/unlink.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/youtube-control.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/youtube-embed.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/controls/youtube-node-view.svelte",
           "type": "registry:component"
         },
         {
@@ -183,6 +211,18 @@
           "type": "registry:component"
         },
         {
+          "target": "editor/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
           "target": "editor/core/types.ts",
           "type": "registry:component"
         },
@@ -191,7 +231,23 @@
           "type": "registry:component"
         },
         {
+          "target": "editor/extensions/resizable-node-view.svelte",
+          "type": "registry:component"
+        },
+        {
           "target": "editor/footer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/align-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/delete-embed-icon.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/edit-url-icon.svelte",
           "type": "registry:component"
         },
         {
@@ -203,11 +259,139 @@
           "type": "registry:component"
         },
         {
+          "target": "editor/icons/language-icons.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/bash.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/c.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/cpp.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/css.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/go.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/html.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/java.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/javascript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/json.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/kotlin.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/markdown.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/php.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/plaintext.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/python.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/ruby.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/rust.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/sql.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/swift.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/typescript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/xml.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/language-icons/yaml.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/icons/open-in-youtube-icon.svelte",
+          "type": "registry:component"
+        },
+        {
           "target": "editor/index.ts",
           "type": "registry:component"
         },
         {
           "target": "editor/primitives/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-close.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-description.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-footer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-header.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-overlay.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-title.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog-trigger.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "editor/primitives/dialog.ts",
           "type": "registry:component"
         },
         {
@@ -434,6 +618,94 @@
         },
         {
           "target": "block-editor/icons/icons.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/bash.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/c.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/cpp.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/css.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/go.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/html.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/java.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/javascript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/json.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/kotlin.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/markdown.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/php.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/plaintext.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/python.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/ruby.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/rust.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/sql.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/swift.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/typescript.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/xml.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "block-editor/icons/language-icons/yaml.svelte",
           "type": "registry:component"
         },
         {
@@ -1879,6 +2151,380 @@
       "name": "toggle",
       "title": "Toggle",
       "type": "registry:component"
+    },
+    {
+      "description": "Read-only rendering and styling for HTML produced by editor and block-editor.",
+      "devDependencies": [
+        "@tiptap/core@>=3.21.0 <4",
+        "@tiptap/pm@>=3.21.0 <4",
+        "@tiptap/static-renderer@>=3.21.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0",
+        "xss@^1.0.17"
+      ],
+      "files": [
+        {
+          "target": "static-renderer/highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "static-renderer/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "static-renderer/lib/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "static-renderer/sanitize.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "static-renderer/static-renderer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "static-renderer/style.css",
+          "type": "registry:component"
+        }
+      ],
+      "name": "static-renderer",
+      "title": "Static Renderer",
+      "type": "registry:component"
+    },
+    {
+      "description": "A comment thread with avatars, relative times, emoji reactions, a delete menu, and an editor composer with onPost, onReact, and onDelete hooks.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-mention@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4",
+        "@tiptap/static-renderer@>=3.21.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/comment-box/comment-box.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/comment-box/composer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/comment-box/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/comment-box/thread.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/comment-box/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/comment-box/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "comment-box",
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "dropdown-menu",
+        "kbd",
+        "popover",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mention.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/static-renderer.json"
+      ],
+      "title": "Comment Box",
+      "type": "registry:block"
+    },
+    {
+      "description": "An email card with To and Subject fields, a message body with bold, italic, underline, link and list controls, and Send and Discard buttons. onSend receives the body as Tiptap JSON.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/email-composer/email-composer.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/email-composer/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/email-composer/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/email-composer/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/email-composer/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "email-composer",
+      "registryDependencies": [
+        "button",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json"
+      ],
+      "title": "Email Composer",
+      "type": "registry:block"
+    },
+    {
+      "description": "The full block editor from the editorcn homepage: a slash menu and drag handles plus callouts, toggles, Mermaid diagrams, code blocks, tables, images, task lists, mentions, Markdown and paste cleanup.",
+      "devDependencies": [
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-color@>=3.0.0 <4",
+        "@tiptap/extension-highlight@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-task-item@>=3.0.0 <4",
+        "@tiptap/extension-task-list@>=3.0.0 <4",
+        "@tiptap/extension-text-align@>=3.0.0 <4",
+        "@tiptap/extension-text-style@>=3.0.0 <4",
+        "@tiptap/extension-underline@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/full-block-editor/full-block-editor.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/full-block-editor/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/full-block-editor/slash-items.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "full-block-editor",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/callout.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/code-block.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/image-placeholder.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/markdown.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mention.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mermaid.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/paste-cleanup.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/table.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/toggle.json"
+      ],
+      "title": "Full Block Editor",
+      "type": "registry:block"
+    },
+    {
+      "description": "The full toolbar editor from the editorcn homepage: every toolbar control plus callouts, Mermaid diagrams, code blocks, tables, images, embeds, mentions, Markdown and paste cleanup.",
+      "devDependencies": [
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-character-count@>=3.0.0 <4",
+        "@tiptap/extension-color@>=3.0.0 <4",
+        "@tiptap/extension-highlight@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-subscript@>=3.0.0 <4",
+        "@tiptap/extension-superscript@>=3.0.0 <4",
+        "@tiptap/extension-text-align@>=3.0.0 <4",
+        "@tiptap/extension-text-style@>=3.0.0 <4",
+        "@tiptap/extension-underline@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/full-editor/full-editor.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/full-editor/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/full-editor/toolbar.svelte",
+          "type": "registry:component"
+        }
+      ],
+      "name": "full-editor",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/callout.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/code-block.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/image-placeholder.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/markdown.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mention.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mermaid.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/paste-cleanup.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/table.json"
+      ],
+      "title": "Full Toolbar Editor",
+      "type": "registry:block"
+    },
+    {
+      "description": "A Notion-style note page built on the block editor: a large title, a slash menu with text, headings, lists, task lists, quotes, dividers, code blocks and toggles, and drag handles to reorder blocks. onChange receives the title and the body as Tiptap JSON.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-task-item@>=3.0.0 <4",
+        "@tiptap/extension-task-list@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/note-page/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/note-page/note-page.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/note-page/title.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/note-page/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/note-page/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "note-page",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/toggle.json"
+      ],
+      "title": "Note Page",
+      "type": "registry:block"
+    },
+    {
+      "description": "A rich text form field: a label, description and error message, a small bold, italic, link and list toolbar, and an optional character limit with a counter. Controlled value and onChange with Tiptap JSON.",
+      "devDependencies": [
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-character-count@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/rich-text-field/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/rich-text-field/rich-text-field.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/rich-text-field/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/rich-text-field/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/rich-text-field/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "rich-text-field",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json"
+      ],
+      "title": "Rich Text Field",
+      "type": "registry:block"
+    },
+    {
+      "description": "A document page with a breadcrumb header, collaborators, a floating toolbar, task lists, and a status bar with word count and shortcuts.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-color@>=3.0.0 <4",
+        "@tiptap/extension-font-family@>=3.0.0 <4",
+        "@tiptap/extension-highlight@>=3.0.0 <4",
+        "@tiptap/extension-link@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-subscript@>=3.0.0 <4",
+        "@tiptap/extension-superscript@>=3.0.0 <4",
+        "@tiptap/extension-task-item@>=3.0.0 <4",
+        "@tiptap/extension-task-list@>=3.0.0 <4",
+        "@tiptap/extension-text-align@>=3.0.0 <4",
+        "@tiptap/extension-text-style@>=3.0.0 <4",
+        "@tiptap/markdown@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/simple-document-editor/constants.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/header.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/shortcuts.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/simple-document-editor.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/simple-document-editor/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "simple-document-editor",
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "dropdown-menu",
+        "kbd",
+        "popover",
+        "tooltip",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/code-block.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/image-placeholder.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/markdown.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/paste-cleanup.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/table.json"
+      ],
+      "title": "Simple Document Editor",
+      "type": "registry:block"
     }
   ],
   "name": "editorcn"

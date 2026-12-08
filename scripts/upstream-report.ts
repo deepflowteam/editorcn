@@ -25,6 +25,8 @@ const ports: [react: string, svelte: string][] = [
   ["packages/editor/src/", "packages/editor-svelte/src/"],
   ["packages/block-editor/src/", "packages/block-editor-svelte/src/"],
   ["packages/extensions/src/", "packages/extensions-svelte/src/"],
+  ["packages/static-renderer/src/", "packages/static-renderer-svelte/src/"],
+  ["apps/web/src/components/templates/", "packages/templates-svelte/src/"],
 ];
 
 const shared = [

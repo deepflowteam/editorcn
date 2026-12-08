@@ -1,0 +1,47 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "description": "A Notion-style note page built on the block editor: a large title, a slash menu with text, headings, lists, task lists, quotes, dividers, code blocks and toggles, and drag handles to reorder blocks. onChange receives the title and the body as Tiptap JSON.",
+  "devDependencies": [
+    "@lucide/svelte@>=1.0.0 <2.0.0",
+    "@tiptap/core@>=3.0.0 <4",
+    "@tiptap/extension-placeholder@>=3.0.0 <4",
+    "@tiptap/extension-task-item@>=3.0.0 <4",
+    "@tiptap/extension-task-list@>=3.0.0 <4",
+    "@tiptap/pm@>=3.0.0 <4",
+    "@tiptap/starter-kit@>=3.0.0 <4"
+  ],
+  "files": [
+    {
+      "content": "export { default as NotePage } from \"./note-page.svelte\";\nexport type { Note, NotePageProps } from \"./types\";\n",
+      "target": "templates/note-page/index.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  import {\n    BlockEditor,\n    createEditor,\n    getSlashCommandSuggestion,\n    SlashCommand,\n  } from \"$COMPONENTS$/block-editor/index.js\";\n  import FileTextIcon from \"@lucide/svelte/icons/file-text\";\n  import { Placeholder } from \"@tiptap/extension-placeholder\";\n  import { Selection } from \"@tiptap/pm/state\";\n\n  import { cn } from \"$UTILS$.js\";\n\n  import Title from \"./title.svelte\";\n  import type { NotePageProps } from \"./types\";\n  import { countWords, NOTE_EXTENSIONS, SLASH_ITEMS } from \"./utils\";\n\n  import \"$COMPONENTS$/block-editor/style.css\";\n  import \"$COMPONENTS$/extensions/toggle/style.css\";\n\n  let {\n    class: className,\n    initialContent,\n    initialTitle = \"\",\n    onChange,\n    placeholder = \"Type / for commands…\",\n    titlePlaceholder = \"Untitled\",\n  }: NotePageProps = $props();\n\n  let titleInput = $state<HTMLTextAreaElement | null>(null);\n  // svelte-ignore state_referenced_locally\n  let title = $state(initialTitle);\n  let words = $state(0);\n\n  // svelte-ignore state_referenced_locally\n  const options = { content: initialContent ?? \"\", placeholder };\n\n  const editor = createEditor({\n    content: options.content,\n    editorProps: {\n      attributes: { \"aria-label\": \"Page content\" },\n      handleKeyDown: (view, event) => {\n        const { selection } = view.state;\n        const atStart =\n          selection.empty &&\n          selection.from === Selection.atStart(view.state.doc).from;\n        if (event.key === \"ArrowUp\" && atStart) {\n          const input = titleInput;\n          input?.focus();\n          input?.setSelectionRange(input.value.length, input.value.length);\n          return true;\n        }\n        return false;\n      },\n    },\n    extensions: [\n      ...NOTE_EXTENSIONS,\n      Placeholder.configure({ placeholder: options.placeholder }),\n      SlashCommand.configure({\n        suggestion: getSlashCommandSuggestion(SLASH_ITEMS),\n      }),\n    ],\n    onCreate: ({ editor: e }) => {\n      words = countWords(e.getText());\n    },\n    onUpdate: ({ editor: e }) => {\n      words = countWords(e.getText());\n      onChange?.({ content: e.getJSON(), title });\n    },\n  });\n\n  const changeTitle = (value: string) => {\n    title = value;\n    const e = editor.current;\n    if (e && !e.isDestroyed) {\n      onChange?.({ content: e.getJSON(), title: value });\n    }\n  };\n\n  const enterBody = (start: number, end: number) => {\n    const e = editor.current;\n    if (!e || e.isDestroyed) {\n      return;\n    }\n    const rest = title.slice(end).trim();\n    const first = e.state.doc.firstChild;\n    if (!rest && first?.type.name === \"paragraph\" && first.childCount === 0) {\n      e.commands.focus(\"start\");\n      return;\n    }\n    if (rest) {\n      changeTitle(title.slice(0, start).trimEnd());\n    }\n    e.chain()\n      .insertContentAt(0, {\n        content: rest ? [{ text: rest, type: \"text\" }] : undefined,\n        type: \"paragraph\",\n      })\n      .focus(1)\n      .run();\n  };\n</script>\n\n<article\n  class={cn(\n    \"border-border/60 bg-muted/50 flex flex-col rounded-xl border p-1\",\n    className\n  )}\n>\n  <header\n    class=\"text-muted-foreground flex min-h-9 items-center justify-between gap-3 px-2.5 pb-1 text-xs\"\n  >\n    <div class=\"flex min-w-0 items-center gap-1.5\">\n      <FileTextIcon aria-hidden=\"true\" class=\"size-3.5 shrink-0\" />\n      <span class=\"text-foreground truncate font-medium\">\n        {title.trim() || titlePlaceholder}\n      </span>\n    </div>\n    <span class=\"shrink-0 tabular-nums\">\n      {words}\n      {words === 1 ? \"word\" : \"words\"}\n    </span>\n  </header>\n  <!-- svelte-ignore a11y_no_static_element_interactions -->\n  <div\n    class=\"border-border/60 bg-card min-h-0 flex-1 cursor-text overflow-y-auto rounded-lg border\"\n    onmousedown={(event) => {\n      if (event.target === event.currentTarget) {\n        event.preventDefault();\n        editor.current?.commands.focus(\"end\");\n      }\n    }}\n  >\n    <div\n      class=\"mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 py-10 sm:px-10 sm:py-14\"\n    >\n      <Title\n        bind:ref={titleInput}\n        onChange={changeTitle}\n        onEnter={enterBody}\n        onExit={() => editor.current?.commands.focus(\"start\")}\n        placeholder={titlePlaceholder}\n        value={title}\n      />\n      <BlockEditor.Root class=\"min-h-64\" editor={editor.current} />\n    </div>\n  </div>\n</article>\n",
+      "target": "templates/note-page/note-page.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  interface TitleProps {\n    onChange: (value: string) => void;\n    onEnter: (start: number, end: number) => void;\n    onExit: () => void;\n    placeholder: string;\n    ref?: HTMLTextAreaElement | null;\n    value: string;\n  }\n\n  let {\n    onChange,\n    onEnter,\n    onExit,\n    placeholder,\n    ref = $bindable(null),\n    value,\n  }: TitleProps = $props();\n</script>\n\n<textarea\n  bind:this={ref}\n  aria-label=\"Title\"\n  class=\"placeholder:text-muted-foreground/50 field-sizing-content w-full resize-none overflow-hidden bg-transparent pl-8 text-3xl leading-tight font-semibold tracking-tight text-balance outline-none sm:text-4xl\"\n  oninput={(event) => onChange(event.currentTarget.value.replaceAll(\"\\n\", \" \"))}\n  onkeydown={(event) => {\n    if (event.isComposing) {\n      return;\n    }\n    const { selectionEnd, selectionStart } = event.currentTarget;\n    if (event.key === \"Enter\") {\n      event.preventDefault();\n      onEnter(selectionStart, selectionEnd);\n      return;\n    }\n    if (event.key === \"ArrowDown\" && selectionStart === value.length) {\n      event.preventDefault();\n      onExit();\n    }\n  }}\n  {placeholder}\n  rows={1}\n  {value}\n></textarea>\n",
+      "target": "templates/note-page/title.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "import type { JSONContent } from \"@tiptap/core\";\n\nexport interface Note {\n  content: JSONContent;\n  title: string;\n}\n\nexport interface NotePageProps {\n  class?: string;\n  initialContent?: JSONContent;\n  initialTitle?: string;\n  onChange?: (note: Note) => void;\n  placeholder?: string;\n  titlePlaceholder?: string;\n}\n",
+      "target": "templates/note-page/types.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "import { defaultSlashCommandItems } from \"$COMPONENTS$/block-editor/index.js\";\nimport type { SlashCommandSuggestionItem } from \"$COMPONENTS$/block-editor/index.js\";\nimport {\n  Toggle,\n  toggleSlashCommandItem,\n} from \"$COMPONENTS$/extensions/toggle/index.js\";\nimport { TaskItem } from \"@tiptap/extension-task-item\";\nimport { TaskList } from \"@tiptap/extension-task-list\";\nimport { StarterKit } from \"@tiptap/starter-kit\";\n\nexport const SLASH_ITEMS: SlashCommandSuggestionItem[] = [\n  ...defaultSlashCommandItems,\n  toggleSlashCommandItem,\n];\n\n// Server-safe: pass these to the Static Renderer or generateHTML().\nexport const NOTE_EXTENSIONS = [\n  StarterKit.configure({\n    heading: { levels: [1, 2, 3] },\n    link: { openOnClick: false },\n  }),\n  TaskList,\n  TaskItem.configure({ nested: true }),\n  Toggle,\n];\n\nexport const countWords = (text: string) =>\n  text.split(/\\s+/).filter(Boolean).length;\n",
+      "target": "templates/note-page/utils.ts",
+      "type": "registry:component"
+    }
+  ],
+  "name": "note-page",
+  "title": "Note Page",
+  "type": "registry:block",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/toggle.json"
+  ]
+}

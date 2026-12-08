@@ -1,0 +1,49 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "description": "The full toolbar editor from the editorcn homepage: every toolbar control plus callouts, Mermaid diagrams, code blocks, tables, images, embeds, mentions, Markdown and paste cleanup.",
+  "devDependencies": [
+    "@tiptap/core@>=3.0.0 <4",
+    "@tiptap/extension-character-count@>=3.0.0 <4",
+    "@tiptap/extension-color@>=3.0.0 <4",
+    "@tiptap/extension-highlight@>=3.0.0 <4",
+    "@tiptap/extension-placeholder@>=3.0.0 <4",
+    "@tiptap/extension-subscript@>=3.0.0 <4",
+    "@tiptap/extension-superscript@>=3.0.0 <4",
+    "@tiptap/extension-text-align@>=3.0.0 <4",
+    "@tiptap/extension-text-style@>=3.0.0 <4",
+    "@tiptap/extension-underline@>=3.0.0 <4",
+    "@tiptap/pm@>=3.0.0 <4",
+    "@tiptap/starter-kit@>=3.0.0 <4"
+  ],
+  "files": [
+    {
+      "content": "<script lang=\"ts\" module>\n  import type { RichTextEditorVariant } from \"$COMPONENTS$/editor/index.js\";\n  import type { MentionItem } from \"$COMPONENTS$/extensions/mention/index.js\";\n  import type { Content, JSONContent } from \"@tiptap/core\";\n\n  export interface FullEditorProps {\n    class?: string;\n    content?: Content;\n    markdownFilename?: string;\n    onChange?: (content: JSONContent) => void;\n    placeholder?: string;\n    searchUsers?: (query: string) => MentionItem[] | Promise<MentionItem[]>;\n    variant?: RichTextEditorVariant;\n  }\n</script>\n\n<script lang=\"ts\">\n  import {\n    createEditor,\n    Link,\n    RichTextEditor,\n    TwitterEmbed,\n    YouTubeEmbed,\n  } from \"$COMPONENTS$/editor/index.js\";\n  import { Callout } from \"$COMPONENTS$/extensions/callout/index.js\";\n  import { CodeBlock } from \"$COMPONENTS$/extensions/code-block/index.js\";\n  import {\n    ImagePlaceholder,\n    ResizableImage,\n  } from \"$COMPONENTS$/extensions/image-placeholder/index.js\";\n  import { Markdown } from \"$COMPONENTS$/extensions/markdown/index.js\";\n  import { Mention } from \"$COMPONENTS$/extensions/mention/index.js\";\n  import { Mermaid } from \"$COMPONENTS$/extensions/mermaid/index.js\";\n  import { PasteCleanup } from \"$COMPONENTS$/extensions/paste-cleanup/index.js\";\n  import { Table } from \"$COMPONENTS$/extensions/table/index.js\";\n  import TableHoverOverlay from \"$COMPONENTS$/extensions/table/table-hover-overlay.svelte\";\n  import { CharacterCount } from \"@tiptap/extension-character-count\";\n  import { Color } from \"@tiptap/extension-color\";\n  import { Highlight } from \"@tiptap/extension-highlight\";\n  import { Placeholder } from \"@tiptap/extension-placeholder\";\n  import { Subscript } from \"@tiptap/extension-subscript\";\n  import { Superscript } from \"@tiptap/extension-superscript\";\n  import { TextAlign } from \"@tiptap/extension-text-align\";\n  import { TextStyle } from \"@tiptap/extension-text-style\";\n  import { Underline } from \"@tiptap/extension-underline\";\n  import { StarterKit } from \"@tiptap/starter-kit\";\n\n  import { cn } from \"$UTILS$.js\";\n\n  import FullEditorToolbar from \"./toolbar.svelte\";\n\n  import \"$COMPONENTS$/editor/style.css\";\n  import \"$COMPONENTS$/extensions/callout/style.css\";\n  import \"$COMPONENTS$/extensions/code-block/style.css\";\n  import \"$COMPONENTS$/extensions/image-placeholder/style.css\";\n  import \"$COMPONENTS$/extensions/mention/style.css\";\n  import \"$COMPONENTS$/extensions/table/style.css\";\n\n  let {\n    class: className,\n    content,\n    markdownFilename = \"document.md\",\n    onChange,\n    placeholder = \"Start typing...\",\n    searchUsers = () => [],\n    variant = \"default\",\n  }: FullEditorProps = $props();\n\n  // Options are read once, when the editor is created.\n  // svelte-ignore state_referenced_locally\n  const options = { content, placeholder, searchUsers };\n\n  const editor = createEditor({\n    content: options.content,\n    extensions: [\n      StarterKit.configure({\n        codeBlock: false,\n        heading: { levels: [1, 2, 3, 4, 5, 6] },\n        link: false,\n        underline: false,\n      }),\n      Link,\n      Underline,\n      TextStyle,\n      Color.configure({ types: [\"textStyle\"] }),\n      Highlight.configure({ multicolor: true }),\n      Subscript,\n      Superscript,\n      TwitterEmbed,\n      YouTubeEmbed,\n      TextAlign.configure({ types: [\"heading\", \"paragraph\"] }),\n      Placeholder.configure({ placeholder: options.placeholder }),\n      CharacterCount,\n      CodeBlock,\n      Callout,\n      Mermaid,\n      Table.configure({ resizable: true }),\n      ResizableImage,\n      ImagePlaceholder,\n      Markdown.configure({ pasteMarkdown: true }),\n      PasteCleanup,\n      Mention.configure({\n        debounce: 0,\n        heading: \"People\",\n        items: options.searchUsers,\n      }),\n    ],\n    onUpdate: ({ editor: current }) => onChange?.(current.getJSON()),\n  });\n</script>\n\n<div class={cn(\"relative\", className)}>\n  <RichTextEditor.Root editor={editor.current} {variant}>\n    <FullEditorToolbar editor={editor.current} {markdownFilename} />\n    <RichTextEditor.BubbleMenu editor={editor.current} />\n    <RichTextEditor.Content class=\"px-2\" />\n    <RichTextEditor.Footer showWordCount />\n  </RichTextEditor.Root>\n  <TableHoverOverlay editor={editor.current} />\n</div>\n",
+      "target": "templates/full-editor/full-editor.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "export { default as FullEditor } from \"./full-editor.svelte\";\nexport type { FullEditorProps } from \"./full-editor.svelte\";\n",
+      "target": "templates/full-editor/index.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  import { RichTextEditor } from \"$COMPONENTS$/editor/index.js\";\n  import CalloutToolbar from \"$COMPONENTS$/extensions/callout/toolbar.svelte\";\n  import ImagePlaceholderToolbar from \"$COMPONENTS$/extensions/image-placeholder/toolbar.svelte\";\n  import MarkdownToolbar from \"$COMPONENTS$/extensions/markdown/toolbar.svelte\";\n  import MermaidToolbar from \"$COMPONENTS$/extensions/mermaid/toolbar.svelte\";\n  import TableToolbar from \"$COMPONENTS$/extensions/table/toolbar.svelte\";\n  import type { Editor } from \"@tiptap/core\";\n\n  let {\n    editor,\n    markdownFilename,\n  }: {\n    editor: Editor | null;\n    markdownFilename: string;\n  } = $props();\n</script>\n\n<RichTextEditor.Toolbar>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.Bold />\n    <RichTextEditor.Italic />\n    <RichTextEditor.Underline />\n    <RichTextEditor.Strikethrough />\n    <RichTextEditor.Code />\n    <RichTextEditor.ClearFormatting />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.H1 />\n    <RichTextEditor.H2 />\n    <RichTextEditor.H3 />\n    <RichTextEditor.H4 />\n    <RichTextEditor.H5 />\n    <RichTextEditor.H6 />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.BulletList />\n    <RichTextEditor.OrderedList />\n    <RichTextEditor.Blockquote />\n    <RichTextEditor.Hr />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.AlignLeft />\n    <RichTextEditor.AlignCenter />\n    <RichTextEditor.AlignRight />\n    <RichTextEditor.AlignJustify />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.Link />\n    <RichTextEditor.Unlink />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.Highlight />\n    <RichTextEditor.Subscript />\n    <RichTextEditor.Superscript />\n    <RichTextEditor.CodeBlock />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.YouTubeEmbed />\n    <RichTextEditor.TwitterEmbed />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <CalloutToolbar {editor} />\n    <ImagePlaceholderToolbar {editor} />\n    <TableToolbar {editor} />\n    <MermaidToolbar {editor} />\n    <MarkdownToolbar {editor} filename={markdownFilename} />\n  </RichTextEditor.ControlsGroup>\n  <RichTextEditor.ControlsGroup>\n    <RichTextEditor.Undo />\n    <RichTextEditor.Redo />\n  </RichTextEditor.ControlsGroup>\n</RichTextEditor.Toolbar>\n",
+      "target": "templates/full-editor/toolbar.svelte",
+      "type": "registry:component"
+    }
+  ],
+  "name": "full-editor",
+  "title": "Full Toolbar Editor",
+  "type": "registry:block",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/callout.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/code-block.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/editor.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/image-placeholder.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/markdown.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/mention.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/mermaid.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/paste-cleanup.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/sharp/table.json"
+  ]
+}

@@ -4,8 +4,13 @@
 // code from the Svelte package, with preset slots inlined.
 //
 // Items install under the user's `components` alias, at the same paths as the
-// React items (`editor/…`, `block-editor/…`, `extensions/<name>/…`), and only
-// use relative imports, so no alias rewriting is needed.
+// React items (`editor/…`, `block-editor/…`, `extensions/<name>/…`,
+// `static-renderer/…`, `templates/<name>/…`). Components use relative imports
+// only. Templates import the other items through their packages
+// (`@editorcn/editor-svelte`, …) and shadcn-svelte components through
+// `$lib/components/ui/…`; those become the CLI's `$COMPONENTS$`, `$UI$` and
+// `$UTILS$` placeholders, and the items they name become registry
+// dependencies.
 
 import {
   existsSync,
@@ -43,10 +48,13 @@ export const svelteDir = "svelte";
 const itemSchema = "https://shadcn-svelte.com/schema/registry-item.json";
 const catalogSchema = "https://shadcn-svelte.com/schema/registry.json";
 
-export const svelteRegistryUrl = (name: string, preset?: string) => {
-  const query = preset ? `?preset=${preset}` : "";
-  return `${homepage}/r/${svelteDir}/${name}.json${query}`;
-};
+// Where the Svelte registry is served: this repository's committed output.
+export const svelteRegistryBase = `https://raw.githubusercontent.com/deepflowteam/editorcn/main/${outDir}/${svelteDir}`;
+
+export const svelteRegistryUrl = (name: string, preset?: string) =>
+  preset
+    ? `${svelteRegistryBase}/${presetsDir}/${preset}/${name}.json`
+    : `${svelteRegistryBase}/${name}.json`;
 
 // Versions for packages only the Svelte items use. Everything else comes from
 // the React build's `ranges`.
@@ -74,6 +82,92 @@ const scaffold = [/^svelte(\/|$)/, /^\$app\//, /^\$env\//];
 
 const ignoredDirs = new Set(["__tests__", "fixtures", "test-utils"]);
 
+// Item packages that templates import, and the item each one installs as.
+const itemPackages: Record<string, string> = {
+  "@editorcn/block-editor-svelte": "block-editor",
+  "@editorcn/editor-svelte": "editor",
+  "@editorcn/static-renderer-svelte": "static-renderer",
+};
+
+interface ProjectImport {
+  /** The import as the shadcn-svelte CLI expects it. */
+  path: string;
+  /** An editorcn item the import needs. */
+  item?: string;
+  /** A shadcn-svelte component the import needs. */
+  ui?: string;
+}
+
+const itemPackagePattern =
+  /^(@editorcn\/(?:block-editor|editor|static-renderer)-svelte)(\/.+)?$/;
+const extensionPattern = /^@editorcn\/extensions-svelte\/([a-z0-9-]+)(\/.+)?$/;
+const uiPattern = /^\$lib\/components\/ui\/([a-z0-9-]+)(\/.+)?$/;
+const utilsPattern = /^\$lib\/utils(\.js|\.ts)?$/;
+
+/** Maps a template's package or `$lib` import to its installed path. */
+export const projectImport = (specifier: string): ProjectImport | undefined => {
+  const pkg = itemPackagePattern.exec(specifier);
+  if (pkg) {
+    const [, name = "", rest] = pkg;
+    const item = itemPackages[name] ?? "";
+    return { item, path: `$COMPONENTS$/${item}${rest ?? "/index.js"}` };
+  }
+  const extension = extensionPattern.exec(specifier);
+  if (extension) {
+    const [, item = "", rest] = extension;
+    return {
+      item,
+      path: `$COMPONENTS$/extensions/${item}${rest ?? "/index.js"}`,
+    };
+  }
+  const ui = uiPattern.exec(specifier);
+  if (ui) {
+    const [, name = "", rest] = ui;
+    return { path: `$UI$/${name}${rest ?? "/index.js"}`, ui: name };
+  }
+  if (utilsPattern.test(specifier)) {
+    return { path: "$UTILS$.js" };
+  }
+  if (specifier.startsWith("$lib") || specifier.startsWith("@editorcn/")) {
+    throw new Error(
+      `"${specifier}" has no install path. Import editorcn items through their package or shadcn-svelte components through $lib/components/ui.`
+    );
+  }
+  return undefined;
+};
+
+const importStatement = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"'\n]+)\2/g;
+
+/** Rewrites project imports, returning the items and components they need. */
+const rewriteImports = (content: string, label: string) => {
+  const items = new Set<string>();
+  const ui = new Set<string>();
+  const rewritten = content.replaceAll(
+    importStatement,
+    (statement, keyword: string, quote: string, specifier: string) => {
+      let target: ProjectImport | undefined;
+      try {
+        target = projectImport(specifier);
+      } catch (error) {
+        throw new Error(`${label}: ${(error as Error).message}`, {
+          cause: error,
+        });
+      }
+      if (!target) {
+        return statement;
+      }
+      if (target.item) {
+        items.add(target.item);
+      }
+      if (target.ui) {
+        ui.add(target.ui);
+      }
+      return `${keyword}${quote}${target.path}${quote}`;
+    }
+  );
+  return { content: rewritten, items, ui };
+};
+
 interface SvelteSourceItem {
   /** The React item this one mirrors. */
   name: string;
@@ -86,6 +180,21 @@ interface SvelteSourceItem {
 }
 
 const extensionsDir = resolve(root, "packages/extensions-svelte/src");
+const templatesDir = resolve(root, "packages/templates-svelte/src");
+
+// Template folders; `lib` holds the vendored shadcn-svelte components.
+const templateNames = () =>
+  existsSync(templatesDir)
+    ? readdirSync(templatesDir, { withFileTypes: true })
+        .filter(
+          (entry) =>
+            entry.isDirectory() &&
+            entry.name !== "lib" &&
+            !ignoredDirs.has(entry.name)
+        )
+        .map((entry) => entry.name)
+        .toSorted()
+    : [];
 
 const sharedExtensionDirs = [
   {
@@ -125,6 +234,16 @@ const sources = (): SvelteSourceItem[] => [
       shared: sharedExtensionDirs,
     }))
     .toSorted((a, b) => a.name.localeCompare(b.name)),
+  {
+    dir: resolve(root, "packages/static-renderer-svelte/src"),
+    home: "static-renderer",
+    name: "static-renderer",
+  },
+  ...templateNames().map((name) => ({
+    dir: join(templatesDir, name),
+    home: `templates/${name}`,
+    name,
+  })),
 ];
 
 const isIgnored = (name: string) =>
@@ -306,9 +425,10 @@ export interface SvelteRegistryItem {
   $schema: string;
   name: string;
   title: string;
-  type: "registry:component";
+  type: "registry:block" | "registry:component";
   description: string;
   devDependencies: string[];
+  registryDependencies?: string[];
   files: SvelteRegistryFile[];
   cssVars?: { theme: Record<string, string> };
   css?: Record<string, CssRules>;
@@ -331,13 +451,26 @@ const buildItem = (
       `${item.name}: there is no React item of that name to mirror`
     );
   }
+  const needs = new Set<string>();
+  const ui = new Set<string>();
   const code = collectFiles(item).map((file) => {
     const label = toPosix(relative(root, file.source));
-    const content = isCode(file.source)
-      ? inlinePresetClasses(readText(file.source), file.source, slots)
-      : readText(file.source);
-    return { ...file, content, label };
+    if (!isCode(file.source)) {
+      return { ...file, content: readText(file.source), label };
+    }
+    const rewritten = rewriteImports(
+      inlinePresetClasses(readText(file.source), file.source, slots),
+      label
+    );
+    for (const name of rewritten.items) {
+      needs.add(name);
+    }
+    for (const name of rewritten.ui) {
+      ui.add(name);
+    }
+    return { ...file, content: rewritten.content, label };
   });
+  needs.delete(item.name);
   // The CSS is the React item's, already inlined for this preset.
   const css = react.files
     .filter((file) => file.source.endsWith(".css"))
@@ -373,8 +506,18 @@ const buildItem = (
     files,
     name: item.name,
     title: react.meta.title,
-    type: "registry:component",
+    type:
+      react.meta.type === "registry:block"
+        ? "registry:block"
+        : "registry:component",
   };
+  const registryDependencies = [
+    ...[...ui].toSorted(),
+    ...[...needs].toSorted().map((name) => svelteRegistryUrl(name, preset)),
+  ];
+  if (registryDependencies.length > 0) {
+    output.registryDependencies = registryDependencies;
+  }
   if (Object.keys(theme.theme).length > 0) {
     output.cssVars = { theme: sortKeys(theme.theme) };
   }
@@ -401,6 +544,7 @@ const write = (dir: string, items: SvelteRegistryItem[]) => {
         devDependencies: item.devDependencies,
         files: item.files.map(({ target, type }) => ({ target, type })),
         name: item.name,
+        registryDependencies: item.registryDependencies,
         title: item.title,
         type: item.type,
       })),
