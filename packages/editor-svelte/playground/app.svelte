@@ -9,7 +9,13 @@
   import { TextStyle } from "@tiptap/extension-text-style";
   import { StarterKit } from "@tiptap/starter-kit";
 
-  import { createEditor, Link, RichTextEditor } from "../src/index";
+  import {
+    createEditor,
+    Link,
+    RichTextEditor,
+    TwitterEmbed,
+    YouTubeEmbed,
+  } from "../src/index";
 
   let dark = $state(false);
   let editable = $state(true);
@@ -25,6 +31,8 @@
       <p>This is <strong>editorcn</strong> running on <em>Svelte 5</em> and <u>bits-ui</u>. Select some text to see the bubble menu.</p>
       <ul><li>Toolbar controls</li><li>Link popover (Mod-K)</li><li>Word count footer</li></ul>
       <blockquote>Same Tiptap core, same preset classes.</blockquote>
+      <p>Embeds: click one to align, resize or edit it.</p>
+      <div data-type="youtube" data-src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"></div>
     `,
     extensions: [
       StarterKit.configure({ link: false }),
@@ -37,6 +45,8 @@
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       CharacterCount,
       Placeholder.configure({ placeholder: "Start typing…" }),
+      YouTubeEmbed,
+      TwitterEmbed,
     ],
   });
 </script>
@@ -91,6 +101,10 @@
         <RichTextEditor.AlignCenter />
         <RichTextEditor.AlignRight />
         <RichTextEditor.AlignJustify />
+      </RichTextEditor.ControlsGroup>
+      <RichTextEditor.ControlsGroup>
+        <RichTextEditor.YouTubeEmbed />
+        <RichTextEditor.TwitterEmbed />
       </RichTextEditor.ControlsGroup>
       <RichTextEditor.ControlsGroup>
         <RichTextEditor.Undo />

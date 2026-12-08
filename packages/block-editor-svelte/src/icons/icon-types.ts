@@ -17,6 +17,8 @@ export interface BlockEditorIcons {
   dropdownArrowIcon: IconComponent;
   fallbackIcon: IconComponent;
   italicIcon: IconComponent;
+  /** Code block language icons, keyed by language name. */
+  languageIcons: Record<string, IconComponent>;
   linkIcon: IconComponent;
   searchIcon: IconComponent;
   slashBlockquoteIcon: IconComponent;

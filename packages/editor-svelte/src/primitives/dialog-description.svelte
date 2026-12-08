@@ -1,0 +1,18 @@
+<script lang="ts">
+  import { Dialog as DialogPrimitive } from "bits-ui";
+
+  import { cn } from "../ui/utils";
+
+  let {
+    ref = $bindable(null),
+    class: className,
+    ...restProps
+  }: DialogPrimitive.DescriptionProps = $props();
+</script>
+
+<DialogPrimitive.Description
+  bind:ref
+  data-slot="dialog-description"
+  class={cn("ec-rte-dialog-description", className)}
+  {...restProps}
+/>

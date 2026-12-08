@@ -32,6 +32,11 @@ export interface RichTextEditorIcons {
   highlightControlIcon: IconComponent;
   subscriptControlIcon: IconComponent;
   superscriptControlIcon: IconComponent;
+  /** Code block language icons, keyed by language name. */
+  languageIcons: Record<string, IconComponent>;
 }
 
-export type ControlIconKey = keyof RichTextEditorIcons;
+export type ControlIconKey = Exclude<
+  keyof RichTextEditorIcons,
+  "languageIcons"
+>;

@@ -26,9 +26,11 @@ import Redo from "./controls/redo.svelte";
 import Strikethrough from "./controls/strikethrough.svelte";
 import Subscript from "./controls/subscript.svelte";
 import Superscript from "./controls/superscript.svelte";
+import TwitterEmbedControl from "./controls/twitter-control.svelte";
 import Underline from "./controls/underline.svelte";
 import Undo from "./controls/undo.svelte";
 import Unlink from "./controls/unlink.svelte";
+import YouTubeEmbedControl from "./controls/youtube-control.svelte";
 import Footer from "./footer.svelte";
 import Root from "./rich-text-editor.svelte";
 import ControlsGroup from "./toolbar/controls-group.svelte";
@@ -71,9 +73,11 @@ export const RichTextEditor = {
   Subscript,
   Superscript,
   Toolbar,
+  TwitterEmbed: TwitterEmbedControl,
   Underline,
   Undo,
   Unlink,
+  YouTubeEmbed: YouTubeEmbedControl,
 };
 
 export { createEditor, useEditorState } from "./core/editor.svelte";
@@ -93,4 +97,7 @@ export type { RichTextEditorLabels } from "./core/labels";
 export { DEFAULT_LABELS } from "./core/labels";
 export type { IconComponent, RichTextEditorIcons } from "./icons/icon-types";
 export { DEFAULT_ICONS } from "./icons/icons";
+export { DEFAULT_LANGUAGE_ICONS } from "./icons/language-icons";
 export { Link } from "./extensions/link";
+export { TwitterEmbed } from "./controls/twitter-embed";
+export { YouTubeEmbed } from "./controls/youtube-embed";

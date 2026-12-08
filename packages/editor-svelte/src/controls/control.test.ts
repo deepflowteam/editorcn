@@ -1,7 +1,14 @@
-import { cleanup, fireEvent, render } from "@testing-library/svelte";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  waitFor,
+} from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ControlRefHarness from "./__tests__/control-ref-harness.svelte";
+import EmbedDialog from "./__tests__/embed-dialog-harness.svelte";
 import Control from "./control.svelte";
 
 const button = (container: HTMLElement) => {
@@ -110,5 +117,52 @@ describe("RichTextEditor.Control", () => {
     const classes = button(container).classList;
     expect(classes.contains("rte-control-button")).toBeTruthy();
     expect(classes.contains("my-control")).toBeTruthy();
+  });
+
+  it("announces the dialog it opens inside the toolbar tooltip", async () => {
+    const { container } = render(EmbedDialog, {
+      props: { inToolbar: true, title: "Embed YouTube video" },
+    });
+    const element = container.querySelector<HTMLElement>(
+      "button[aria-label=Embed]"
+    );
+    expect(element?.getAttribute("aria-haspopup")).toBe("dialog");
+    await fireEvent.click(element as HTMLElement);
+    expect(element?.getAttribute("aria-expanded")).toBe("true");
+    expect(element?.getAttribute("aria-controls")).toBe(
+      document.querySelector("[role=dialog]")?.id
+    );
+  });
+
+  it("announces the dialog it opens", async () => {
+    const { container } = render(EmbedDialog);
+    const element = container.querySelector<HTMLElement>(
+      "button[aria-label=Embed]"
+    );
+    expect(element?.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(element?.getAttribute("aria-expanded")).toBe("false");
+    await fireEvent.click(element as HTMLElement);
+    expect(element?.getAttribute("aria-expanded")).toBe("true");
+    const content = document.querySelector("[role=dialog]");
+    expect(element?.getAttribute("aria-controls")).toBe(content?.id);
+  });
+
+  it("gets focus back when the dialog closes", async () => {
+    const { container } = render(EmbedDialog);
+    const element = container.querySelector<HTMLElement>(
+      "button[aria-label=Embed]"
+    );
+    element?.focus();
+    await fireEvent.click(element as HTMLElement);
+    expect(document.querySelector("[role=dialog]")).not.toBeNull();
+    await act(() => {
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent("keydown", { bubbles: true, key: "Escape" })
+      );
+    });
+    await waitFor(() => {
+      expect(document.querySelector("[role=dialog]")).toBeNull();
+    });
+    expect(document.activeElement).toBe(element);
   });
 });

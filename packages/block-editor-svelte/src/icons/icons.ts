@@ -36,6 +36,7 @@ import Underline from "@lucide/svelte/icons/underline";
 
 import DropdownArrowIcon from "./dropdown-arrow-icon.svelte";
 import type { BlockEditorIcons } from "./icon-types";
+import { DEFAULT_LANGUAGE_ICONS } from "./language-icons";
 
 export { Heading1, Heading2, Heading3, Plus as AddBlockIcon };
 
@@ -53,6 +54,7 @@ export const DEFAULT_ICONS: BlockEditorIcons = {
   dropdownArrowIcon: DropdownArrowIcon,
   fallbackIcon: FileText,
   italicIcon: Italic,
+  languageIcons: DEFAULT_LANGUAGE_ICONS,
   linkIcon: Link,
   searchIcon: Search,
   slashBlockquoteIcon: TextQuote,

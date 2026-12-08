@@ -35,3 +35,4 @@ export type {
 export { DEFAULT_BLOCK_EDITOR_LABELS } from "./core/labels";
 export type { BlockEditorIcons, IconComponent } from "./icons/icon-types";
 export { DEFAULT_ICONS } from "./icons/icons";
+export { DEFAULT_LANGUAGE_ICONS } from "./icons/language-icons";

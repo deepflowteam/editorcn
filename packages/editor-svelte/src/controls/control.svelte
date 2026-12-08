@@ -22,11 +22,25 @@
     "aria-controls": ariaControls,
     "aria-expanded": ariaExpanded,
     "aria-haspopup": ariaHaspopup,
+    ...restProps
   }: RichTextEditorControlProps = $props();
 
   const context = findRichTextEditorContext();
 
+  // A trigger (dialog, popover) passes its element ref as an attachment under
+  // a symbol key, like the ref React forwards. Other props are dropped, as in
+  // React.
+  const attachments = $derived(
+    Object.fromEntries(
+      Object.getOwnPropertySymbols(restProps).map((key) => [
+        key,
+        (restProps as Record<symbol, unknown>)[key],
+      ])
+    )
+  );
+
   const ownProps = $derived({
+    ...attachments,
     "aria-controls": ariaControls,
     "aria-expanded": ariaExpanded,
     "aria-haspopup": ariaHaspopup,

@@ -12,7 +12,7 @@
 | Bubble menu (block type, text, color, link, alignment)                | Ported                         |
 | Bottom bar (touch devices)                                            | Ported                         |
 | Icons                                                                 | Lucide only (`@lucide/svelte`) |
-| `languageIcons`                                                       | Not yet (needs the code block) |
+| `languageIcons` (`DEFAULT_LANGUAGE_ICONS`)                            | Ported                         |
 | Extensions (callout, code block, table, …)                            | Not yet (phase 4)              |
 | shadcn-svelte registry items                                          | Available (`r/svelte/`)        |
 

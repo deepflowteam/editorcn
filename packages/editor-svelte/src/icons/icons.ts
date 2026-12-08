@@ -28,6 +28,7 @@ import Underline from "@lucide/svelte/icons/underline";
 import Undo2 from "@lucide/svelte/icons/undo-2";
 
 import type { RichTextEditorIcons } from "./icon-types";
+import { DEFAULT_LANGUAGE_ICONS } from "./language-icons";
 
 export const DEFAULT_ICONS: RichTextEditorIcons = {
   alignCenterControlIcon: AlignCenter,
@@ -49,6 +50,7 @@ export const DEFAULT_ICONS: RichTextEditorIcons = {
   highlightControlIcon: Highlighter,
   hrControlIcon: Minus,
   italicControlIcon: Italic,
+  languageIcons: DEFAULT_LANGUAGE_ICONS,
   linkControlIcon: Link,
   orderedListControlIcon: ListOrdered,
   redoControlIcon: Redo2,

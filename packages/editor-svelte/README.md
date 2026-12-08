@@ -11,8 +11,8 @@
 | `Link` control (popover, `Mod-K`)                       | Ported                         |
 | `BubbleMenu` (text buttons, color and highlight picker) | Ported                         |
 | Icons                                                   | Lucide only (`@lucide/svelte`) |
-| `TwitterEmbed`, `YouTubeEmbed`, resizable node views    | Not yet                        |
-| `languageIcons` (code block languages)                  | Not yet                        |
+| `TwitterEmbed`, `YouTubeEmbed`, resizable node views    | Ported                         |
+| `languageIcons` (code block languages)                  | Ported                         |
 | shadcn-svelte registry items                            | Available (`r/svelte/`)        |
 
 ## Usage
@@ -68,6 +68,8 @@ The files install under your `components` alias (`editor/…`) and only use rela
 - `class` instead of `className`, and `wordCountClass` instead of `wordCountClassName` on `Footer`.
 - Icons are Svelte components: `icons={{ boldControlIcon: MyBoldIcon }}`. Each receives `class="rte-editor-icon"`.
 - `useEditorState(() => editor, (editor) => value)` returns `{ current }`, kept up to date on every transaction.
+- The embed node views use a trimmed copy of `SvelteNodeViewRenderer` (`core/node-view.svelte.ts`), so this package does not depend on `@editorcn/extensions-svelte`.
+- A tweet that fails to load shows its error and Retry button. React retries on its own in a loop, because `failed` is one of its effect's dependencies.
 
 ## Development
 
