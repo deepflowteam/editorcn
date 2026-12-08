@@ -10,7 +10,9 @@
     "./core/*": "./src/core/*",
     "./ui": "./src/ui/index.ts",
     "./ui/*": "./src/ui/*",
-    "./ui/theme.css": "./src/ui/theme.css"
+    "./ui/theme.css": "./src/ui/theme.css",
+    "./*.svelte": "./src/*.svelte",
+    "./*": "./src/*/index.ts"
   },
   "scripts": {
     "playground": "vite",
