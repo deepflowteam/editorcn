@@ -85,3 +85,33 @@ export type {
   ToggleSlashCommandItem,
 } from "./toggle";
 export type { SlashCommandItem } from "./core/types";
+export {
+  AI_SYSTEM_PROMPT,
+  Ai,
+  DEFAULT_AI_PRESETS,
+  aiPluginKey,
+  aiSlashCommandItem,
+  buildAiPrompt,
+  createFetchTransport,
+  getAiState,
+  parseAiResult,
+  readAiStream,
+} from "./ai";
+export { default as AiBubbleButton } from "./ai/bubble-button.svelte";
+export type { AiBubbleButtonProps } from "./ai/bubble-button.svelte";
+export { default as AiMenu } from "./ai/menu.svelte";
+export type { AiMenuProps } from "./ai/menu.svelte";
+export { default as AiToolbar } from "./ai/toolbar.svelte";
+export type { AiToolbarProps } from "./ai/toolbar.svelte";
+export type {
+  AiMode,
+  AiOptions,
+  AiPreset,
+  AiRequest,
+  AiState,
+  AiStatus,
+  AiStreamSource,
+  AiSubmitOptions,
+  AiTransport,
+  FetchTransportOptions,
+} from "./ai";

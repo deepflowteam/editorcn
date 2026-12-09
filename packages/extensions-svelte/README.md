@@ -1,6 +1,6 @@
 # @editorcn/extensions-svelte
 
-> **Work in progress.** A Svelte 5 port of [`@editorcn/extensions`](../extensions): callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap. The node views, toolbars and menus are Svelte components; the Tiptap extensions themselves are the same code as the React package, and the CSS is shared with it.
+> **Work in progress.** A Svelte 5 port of [`@editorcn/extensions`](../extensions): AI, callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap. The node views, toolbars and menus are Svelte components; the Tiptap extensions themselves are the same code as the React package, and the CSS is shared with it.
 
 Like the React package, it is private and consumed from source (`exports` point at `src/`); users install the extensions as shadcn-svelte registry items (one per extension, `r/svelte/<name>.json`).
 
@@ -50,7 +50,7 @@ The files install under your `components` alias (`extensions/callout/…`) and o
 ## Differences from the React API
 
 - Toolbars and components take `class` instead of `className`.
-- Icons (slash command items, …) are Svelte components.
+- Icons (slash command items, `AiMenu`'s `icons`, …) are Svelte components.
 - `Mention`'s `renderItem` is a snippet.
 - `useEditorState(() => editor, selector)` and `useEditable(() => editor)` return `{ current }`.
 

@@ -14,5 +14,6 @@ export interface SlashCommandItem {
   description: string;
   keywords: string[];
   icon?: IconComponent;
+  group?: string;
   command: (props: { editor: Editor; range: Range }) => void;
 }

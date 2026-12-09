@@ -2,10 +2,11 @@
   "name": "@editorcn/extensions-svelte",
   "version": "0.1.0",
   "private": true,
-  "description": "Svelte port of @editorcn/extensions: callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap.",
+  "description": "Svelte port of @editorcn/extensions: AI, callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./ai/prompt": "./src/ai/prompt.ts",
     "./core": "./src/core/index.ts",
     "./core/*": "./src/core/*",
     "./ui": "./src/ui/index.ts",

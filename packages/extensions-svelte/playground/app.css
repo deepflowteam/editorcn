@@ -4,6 +4,7 @@
 @import "../../extensions/src/ui/theme.css";
 @import "../../extensions/src/table/theme.css";
 @import "../../block-editor/src/style.css";
+@import "../../extensions/src/ai/style.css";
 @import "../../extensions/src/callout/style.css";
 @import "../../extensions/src/code-block/style.css";
 @import "../../extensions/src/image-placeholder/style.css";

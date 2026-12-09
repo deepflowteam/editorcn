@@ -16,6 +16,11 @@
     SlashCommand,
   } from "../../block-editor-svelte/src/index";
   import {
+    Ai,
+    AiBubbleButton,
+    AiMenu,
+    aiSlashCommandItem,
+    AiToolbar,
     Callout,
     calloutSlashCommandItem,
     CalloutToolbar,
@@ -42,6 +47,7 @@
     toggleSlashCommandItem,
   } from "../src/index";
   import ToolbarProvider from "../src/core/toolbar-provider.svelte";
+  import { aiDemoTransport } from "./ai-demo-transport";
 
   let dark = $state(false);
 
@@ -65,6 +71,7 @@
     content: `
       <h1>Extensions on Svelte</h1>
       <p>Type <code>/</code> for blocks, <code>:</code> for emoji or <code>@</code> to mention someone.</p>
+      <p>Our editor lets you write, edit and format documents quickly. Select this sentence and click Ask AI, or press Mod+J.</p>
       <div data-type="callout" data-variant="tip"><p>Callouts hold any block content.</p></div>
       <details data-type="details" open><summary>A toggle</summary><div data-type="detailsContent"><p>Hidden until you open it.</p></div></details>
       <pre><code class="language-ts">const greet = (name: string) => \`Hello, \${name}!\`;</code></pre>
@@ -91,8 +98,10 @@
       Toggle,
       Mermaid,
       Emoji,
+      Ai.configure({ transport: aiDemoTransport }),
       SlashCommand.configure({
         suggestion: getSlashCommandSuggestion([
+          aiSlashCommandItem,
           ...defaultSlashCommandItems,
           imagePlaceholderSlashCommandItem,
           tableSlashCommandItem,
@@ -124,6 +133,7 @@
 
   <ToolbarProvider editor={editor.current}>
     <div class="flex flex-wrap items-center gap-1 rounded-lg border border-border p-1">
+      <AiToolbar />
       <CalloutToolbar />
       <TableToolbar />
       <ImagePlaceholderToolbar />
@@ -133,8 +143,13 @@
     </div>
 
     <div class="relative">
-      <BlockEditor.Root editor={editor.current} class="px-2" />
+      <BlockEditor.Root editor={editor.current} class="px-2">
+        {#snippet bubbleMenuItems()}
+          <AiBubbleButton editor={editor.current} class="h-7" />
+        {/snippet}
+      </BlockEditor.Root>
       <TableHoverOverlay editor={editor.current} />
+      <AiMenu editor={editor.current} />
     </div>
   </ToolbarProvider>
 </main>
