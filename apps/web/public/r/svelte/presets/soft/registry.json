@@ -790,6 +790,153 @@
       "type": "registry:component"
     },
     {
+      "description": "The engine for AI writing features. Streams a model reply into a preview next to the selection or below the cursor, then accept it as one undo step, discard it, stop it, or retry. Bring any provider through a transport function, with a fetch helper for Vercel AI SDK routes, markdown-aware context and parsing, and default presets.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/ai/bubble-button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/menu-panel.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/prompt.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/transport.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ai/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "ai",
+      "title": "AI",
+      "type": "registry:component"
+    },
+    {
       "description": "Info, tip, warning, danger, and note boxes that hold rich content. Switch the type or remove the callout from its icon menu, insert one from a toolbar button, or type > [!NOTE] to create one. Round-trips as GitHub alert syntax in markdown.",
       "devDependencies": [
         "@lucide/svelte@>=1.0.0 <2.0.0",
@@ -2315,6 +2462,7 @@
       ],
       "name": "full-block-editor",
       "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/ai.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/block-editor.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/callout.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/code-block.json",
@@ -2361,6 +2509,7 @@
       ],
       "name": "full-editor",
       "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/ai.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/callout.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/code-block.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/soft/editor.json",
