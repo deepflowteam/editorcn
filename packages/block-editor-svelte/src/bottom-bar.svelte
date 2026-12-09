@@ -12,10 +12,14 @@
   import LinkSelector from "./bubble-menu/link-selector.svelte";
   import NodeSelector from "./bubble-menu/node-selector.svelte";
   import TextButtons from "./bubble-menu/text-buttons.svelte";
+  import { findBlockEditorContext } from "./core/context";
   import { AddBlockIcon } from "./icons/icons";
   import { Button, Separator } from "./ui";
 
   let { editor }: BottomBarProps = $props();
+
+  const context = findBlockEditorContext();
+  const items = $derived(context?.bubbleMenuItems);
 
   let bar = $state<HTMLDivElement | null>(null);
 
@@ -55,11 +59,16 @@
 
 <div
   bind:this={bar}
+  data-editor-dock
   class="block-editor-bottom-bar sticky bottom-(--block-editor-keyboard-inset,0px) z-20 hidden ec-block-editor-bottom-bar before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:z-1 before:content-[''] after:pointer-events-none after:absolute after:top-0 after:right-0 after:bottom-0 after:z-1 after:content-[''] [@media(hover:none)_and_(pointer:coarse)]:block [&_.block-editor-bubble-dropdown]:top-auto [&_.block-editor-bubble-dropdown]:bottom-full [&_.block-editor-bubble-dropdown]:left-2 [&_.block-editor-bubble-dropdown]:origin-bottom-left [&_.block-editor-bubble-dropdown]:overflow-y-auto"
 >
   <div
     class="block-editor-bottom-bar-scroll flex ec-block-editor-bottom-bar-scroll items-center overflow-x-auto [&::-webkit-scrollbar]:hidden [&>div]:static!"
   >
+    {#if items}
+      {@render items()}
+      <Separator />
+    {/if}
     <Button aria-label="Add block" onmousedown={(e) => e.preventDefault()} onclick={handleAdd}>
       <AddBlockIcon />
     </Button>

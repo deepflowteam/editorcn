@@ -21,6 +21,8 @@ export type BlockEditorPreset =
 
 export interface BlockEditorProps {
   editor: Editor | null;
+  /** Rendered first in the bubble menu and the mobile bottom bar. */
+  bubbleMenuItems?: Snippet;
   children?: Snippet;
   class?: string;
   labels?: Partial<BlockEditorLabels>;
@@ -32,6 +34,7 @@ export interface BlockEditorProps {
 // props.
 export interface BlockEditorContextValue {
   readonly editor: Editor | null;
+  readonly bubbleMenuItems?: Snippet;
   readonly labels: BlockEditorLabels;
   readonly icons: BlockEditorIcons;
   readonly preset: BlockEditorPreset;

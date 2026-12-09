@@ -1,8 +1,11 @@
 <script lang="ts" module>
   import type { Editor } from "@tiptap/core";
+  import type { Snippet } from "svelte";
 
   export interface BubbleMenuProps {
     editor: Editor | null;
+    /** Rendered first. Defaults to the root's `bubbleMenuItems`. */
+    children?: Snippet;
   }
 </script>
 
@@ -11,8 +14,11 @@
   import { BubbleMenuPlugin } from "@tiptap/extension-bubble-menu";
   import type { BubbleMenuPluginProps } from "@tiptap/extension-bubble-menu";
   import { PluginKey } from "@tiptap/pm/state";
+  import type { Selection, Transaction } from "@tiptap/pm/state";
+  import { untrack } from "svelte";
   import type { Attachment } from "svelte/attachments";
 
+  import { findBlockEditorContext } from "../core/context";
   import { registerPlugin, useMountedEditor } from "../core/editor.svelte";
   import { Separator } from "../ui";
   import AlignSelector from "./align-selector.svelte";
@@ -21,7 +27,10 @@
   import NodeSelector from "./node-selector.svelte";
   import TextButtons, { getTextItems } from "./text-buttons.svelte";
 
-  let { editor }: BubbleMenuProps = $props();
+  let { editor, children }: BubbleMenuProps = $props();
+
+  const context = findBlockEditorContext();
+  const items = $derived(children ?? context?.bubbleMenuItems);
 
   const mounted = useMountedEditor(() => editor);
 
@@ -42,7 +51,7 @@
     return true;
   };
 
-  type SectionId = "node" | "text" | "color" | "link" | "align";
+  type SectionId = "items" | "node" | "text" | "color" | "link" | "align";
 
   const sections = $derived.by((): SectionId[] => {
     if (!editor) {
@@ -52,6 +61,7 @@
     const has = (name: string) =>
       current.extensionManager.extensions.some((ext) => ext.name === name);
     return [
+      { id: "items" as const, show: Boolean(items) },
       { id: "node" as const, show: true },
       { id: "text" as const, show: getTextItems(current).length > 0 },
       { id: "color" as const, show: has("color") || has("highlight") },
@@ -62,10 +72,35 @@
       .map((section) => section.id);
   });
 
+  // Hidden until the selection changes after a transaction that asks for it,
+  // such as opening the AI menu.
+  const HIDE_BUBBLE_MENU_META = "hideBubbleMenu";
+  let hiddenFor = $state.raw<Selection | null>(null);
+
+  $effect(() => {
+    const current = editor;
+    if (!current) {
+      return;
+    }
+    const hide = ({ transaction }: { transaction: Transaction }) => {
+      untrack(() => {
+        if (transaction.getMeta(HIDE_BUBBLE_MENU_META)) {
+          hiddenFor = transaction.selection;
+        } else if (hiddenFor && !hiddenFor.eq(transaction.selection)) {
+          hiddenFor = null;
+        }
+      });
+    };
+    current.on("transaction", hide);
+    return () => {
+      current.off("transaction", hide);
+    };
+  });
+
   // Like `BubbleMenu` from `@tiptap/react/menus`: the plugin positions a
   // detached element and appends it to the editor's parent while it is shown.
   // The menu's content is rendered here and moved into that element.
-  const pluginKey = new PluginKey("bubbleMenu");
+  const pluginKey = new PluginKey("blockEditorBubbleMenu");
   let menuElement: HTMLDivElement | null = null;
 
   const getMenuElement = () => {
@@ -110,7 +145,7 @@
   });
 </script>
 
-{#if editor}
+{#if editor && hiddenFor === null}
   <div
     class="block-editor-bubble-menu flex ec-block-editor-bubble-menu items-center [@media(hover:none)_and_(pointer:coarse)]:hidden"
     {@attach portal}
@@ -119,7 +154,9 @@
       {#if index > 0}
         <Separator />
       {/if}
-      {#if section === "node"}
+      {#if section === "items"}
+        {@render items?.()}
+      {:else if section === "node"}
         <NodeSelector {editor} />
       {:else if section === "text"}
         <TextButtons {editor} />

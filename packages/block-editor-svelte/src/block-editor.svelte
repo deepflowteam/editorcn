@@ -7,6 +7,7 @@
   import { cn } from "./ui/utils";
 
   let {
+    bubbleMenuItems,
     editor,
     children,
     class: className,
@@ -19,6 +20,9 @@
   const mergedIcons = $derived({ ...DEFAULT_ICONS, ...icons });
 
   setBlockEditorContext({
+    get bubbleMenuItems() {
+      return bubbleMenuItems;
+    },
     get editor() {
       return editor;
     },
