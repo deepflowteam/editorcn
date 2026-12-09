@@ -233,6 +233,9 @@ export const BLOCK_EDITOR_CONTENT = `
 <p>A block-style editor built on <strong>Tiptap</strong> and <strong>shadcn/ui</strong>. Type <code>/</code> to open the command menu and insert blocks, or <code>@</code> to mention someone like <span data-type="mention" data-id="1" data-label="Ada Lovelace"></span>. Drag the handle on the left to reorder any block.</p>
 <h2>Text Formatting</h2>
 <p>Select any text to see the <strong>bubble menu</strong> with <em>formatting</em> options. You can also use <u>underline</u>, <s>strikethrough</s>, and <code>inline code</code>.</p>
+<h2>AI Writing</h2>
+<p>Select the sentence below and click <strong>Ask AI</strong> in the bubble menu, or type <code>/ai</code> on an empty line. This demo plays back sample replies; connect any model through a transport.</p>
+<p>Our editor let you write, edit and format documents quick, and it stay out of you way.</p>
 <h2>Task List</h2>
 <ul data-type="taskList">
    <li data-type="taskItem" data-checked="true">Design the component API</li>
@@ -303,6 +306,9 @@ export const EDITOR_CONTENT = `
 <hr>
 <h2>Text Formatting</h2>
 <p>Use the toolbar to apply <strong>bold</strong>, <em>italic</em>, <u>underline</u>, <s>strikethrough</s>, <mark>highlighted text</mark>, H<sub>2</sub>O (subscript), and E=mc<sup>2</sup> (superscript). Inline <code>code</code> is also supported.</p>
+<h2>AI Writing</h2>
+<p>Select the sentence below and click <strong>Ask AI</strong> in the bubble menu, or use the sparkles button in the toolbar. This demo plays back sample replies; connect any model through a transport.</p>
+<p>Our editor let you write, edit and format documents quick, and it stay out of you way.</p>
 <h2>Headings</h2>
 <h3>Heading 3 — Section Title</h3>
 <p>Headings from H1 through H6 are available. This editor uses six levels for deep document structure.</p>

@@ -5,6 +5,7 @@
   import { EmailComposer } from "../src/email-composer";
   import { FullBlockEditor } from "../src/full-block-editor";
   import { FullEditor } from "../src/full-editor";
+  import { aiDemoTransport } from "./ai-demo-transport";
   import { Button } from "../src/lib/components/ui/button/index.js";
   import { NotePage } from "../src/note-page";
   import { RichTextField } from "../src/rich-text-field";
@@ -155,6 +156,7 @@
     <section id="full-block-editor" class="flex flex-col gap-2">
       <h2 class="text-sm font-medium">Full block editor</h2>
       <FullBlockEditor
+        aiTransport={aiDemoTransport}
         class="mx-auto w-full max-w-3xl text-foreground [&_.ProseMirror]:text-[15px]"
         content={BLOCK_EDITOR_CONTENT}
         markdownFilename="editorcn.md"
@@ -182,6 +184,7 @@
     <section id="full-editor" class="flex flex-col gap-2">
       <h2 class="text-sm font-medium">Full editor</h2>
       <FullEditor
+        aiTransport={aiDemoTransport}
         class="[&_.ProseMirror]:text-[15px]"
         content={EDITOR_CONTENT}
         markdownFilename="editorcn.md"

@@ -1,8 +1,10 @@
 <script lang="ts" module>
+  import type { AiTransport } from "@editorcn/extensions-svelte/ai";
   import type { MentionItem } from "@editorcn/extensions-svelte/mention";
   import type { Content, JSONContent } from "@tiptap/core";
 
   export interface FullBlockEditorProps {
+    aiTransport?: AiTransport;
     class?: string;
     content?: Content;
     markdownFilename?: string;
@@ -19,6 +21,9 @@
     getSlashCommandSuggestion,
     SlashCommand,
   } from "@editorcn/block-editor-svelte";
+  import { Ai } from "@editorcn/extensions-svelte/ai";
+  import AiBubbleButton from "@editorcn/extensions-svelte/ai/bubble-button.svelte";
+  import AiMenu from "@editorcn/extensions-svelte/ai/menu.svelte";
   import { Callout } from "@editorcn/extensions-svelte/callout";
   import { CodeBlock } from "@editorcn/extensions-svelte/code-block";
   import {
@@ -48,6 +53,7 @@
   import { createSlashItems } from "./slash-items";
 
   import "@editorcn/block-editor-svelte/style.css";
+  import "@editorcn/extensions-svelte/ai/style.css";
   import "@editorcn/extensions-svelte/callout/style.css";
   import "@editorcn/extensions-svelte/code-block/style.css";
   import "@editorcn/extensions-svelte/image-placeholder/style.css";
@@ -56,6 +62,7 @@
   import "@editorcn/extensions-svelte/toggle/style.css";
 
   let {
+    aiTransport,
     class: className,
     content,
     markdownFilename = "document.md",
@@ -66,7 +73,13 @@
 
   // Options are read once, when the editor is created.
   // svelte-ignore state_referenced_locally
-  const options = { content, markdownFilename, placeholder, searchUsers };
+  const options = {
+    aiTransport,
+    content,
+    markdownFilename,
+    placeholder,
+    searchUsers,
+  };
 
   const editor = createEditor({
     content: options.content,
@@ -90,9 +103,12 @@
       Mermaid,
       SlashCommand.configure({
         suggestion: getSlashCommandSuggestion(
-          createSlashItems(options.markdownFilename)
+          createSlashItems(options.markdownFilename, Boolean(options.aiTransport))
         ),
       }),
+      ...(options.aiTransport
+        ? [Ai.configure({ transport: options.aiTransport })]
+        : []),
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Table.configure({ resizable: true }),
       ResizableImage,
@@ -115,7 +131,18 @@
   });
 </script>
 
+{#snippet aiBubbleItems()}
+  <AiBubbleButton class="h-7" editor={editor.current} />
+{/snippet}
+
 <div class={cn("relative", className)}>
-  <BlockEditor.Root editor={editor.current} class="px-2" />
+  <BlockEditor.Root
+    bubbleMenuItems={options.aiTransport ? aiBubbleItems : undefined}
+    class="px-2"
+    editor={editor.current}
+  />
   <TableHoverOverlay editor={editor.current} />
+  {#if options.aiTransport}
+    <AiMenu editor={editor.current} />
+  {/if}
 </div>

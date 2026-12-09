@@ -1,9 +1,11 @@
 <script lang="ts" module>
   import type { RichTextEditorVariant } from "@editorcn/editor-svelte";
+  import type { AiTransport } from "@editorcn/extensions-svelte/ai";
   import type { MentionItem } from "@editorcn/extensions-svelte/mention";
   import type { Content, JSONContent } from "@tiptap/core";
 
   export interface FullEditorProps {
+    aiTransport?: AiTransport;
     class?: string;
     content?: Content;
     markdownFilename?: string;
@@ -22,6 +24,9 @@
     TwitterEmbed,
     YouTubeEmbed,
   } from "@editorcn/editor-svelte";
+  import { Ai } from "@editorcn/extensions-svelte/ai";
+  import AiBubbleButton from "@editorcn/extensions-svelte/ai/bubble-button.svelte";
+  import AiMenu from "@editorcn/extensions-svelte/ai/menu.svelte";
   import { Callout } from "@editorcn/extensions-svelte/callout";
   import { CodeBlock } from "@editorcn/extensions-svelte/code-block";
   import {
@@ -50,6 +55,7 @@
   import FullEditorToolbar from "./toolbar.svelte";
 
   import "@editorcn/editor-svelte/style.css";
+  import "@editorcn/extensions-svelte/ai/style.css";
   import "@editorcn/extensions-svelte/callout/style.css";
   import "@editorcn/extensions-svelte/code-block/style.css";
   import "@editorcn/extensions-svelte/image-placeholder/style.css";
@@ -57,6 +63,7 @@
   import "@editorcn/extensions-svelte/table/style.css";
 
   let {
+    aiTransport,
     class: className,
     content,
     markdownFilename = "document.md",
@@ -68,7 +75,7 @@
 
   // Options are read once, when the editor is created.
   // svelte-ignore state_referenced_locally
-  const options = { content, placeholder, searchUsers };
+  const options = { aiTransport, content, placeholder, searchUsers };
 
   const editor = createEditor({
     content: options.content,
@@ -104,6 +111,9 @@
         heading: "People",
         items: options.searchUsers,
       }),
+      ...(options.aiTransport
+        ? [Ai.configure({ transport: options.aiTransport })]
+        : []),
     ],
     onUpdate: ({ editor: current }) => onChange?.(current.getJSON()),
   });
@@ -111,10 +121,21 @@
 
 <div class={cn("relative", className)}>
   <RichTextEditor.Root editor={editor.current} {variant}>
-    <FullEditorToolbar editor={editor.current} {markdownFilename} />
-    <RichTextEditor.BubbleMenu editor={editor.current} />
+    <FullEditorToolbar
+      ai={Boolean(options.aiTransport)}
+      editor={editor.current}
+      {markdownFilename}
+    />
+    <RichTextEditor.BubbleMenu editor={editor.current}>
+      {#if options.aiTransport}
+        <AiBubbleButton editor={editor.current} />
+      {/if}
+    </RichTextEditor.BubbleMenu>
     <RichTextEditor.Content class="px-2" />
     <RichTextEditor.Footer showWordCount />
   </RichTextEditor.Root>
   <TableHoverOverlay editor={editor.current} />
+  {#if options.aiTransport}
+    <AiMenu editor={editor.current} />
+  {/if}
 </div>

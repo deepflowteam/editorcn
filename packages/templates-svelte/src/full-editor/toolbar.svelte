@@ -1,5 +1,6 @@
 <script lang="ts">
   import { RichTextEditor } from "@editorcn/editor-svelte";
+  import AiToolbar from "@editorcn/extensions-svelte/ai/toolbar.svelte";
   import CalloutToolbar from "@editorcn/extensions-svelte/callout/toolbar.svelte";
   import ImagePlaceholderToolbar from "@editorcn/extensions-svelte/image-placeholder/toolbar.svelte";
   import MarkdownToolbar from "@editorcn/extensions-svelte/markdown/toolbar.svelte";
@@ -8,9 +9,11 @@
   import type { Editor } from "@tiptap/core";
 
   let {
+    ai = false,
     editor,
     markdownFilename,
   }: {
+    ai?: boolean;
     editor: Editor | null;
     markdownFilename: string;
   } = $props();
@@ -59,6 +62,11 @@
     <RichTextEditor.YouTubeEmbed />
     <RichTextEditor.TwitterEmbed />
   </RichTextEditor.ControlsGroup>
+  {#if ai}
+    <RichTextEditor.ControlsGroup>
+      <AiToolbar {editor} />
+    </RichTextEditor.ControlsGroup>
+  {/if}
   <RichTextEditor.ControlsGroup>
     <CalloutToolbar {editor} />
     <ImagePlaceholderToolbar {editor} />
