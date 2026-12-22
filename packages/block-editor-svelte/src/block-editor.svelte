@@ -38,7 +38,7 @@
   });
 </script>
 
-<div class={cn("block-editor relative ec-block-editor", className)}>
+<div class={cn("block-editor relative flex flex-col ec-block-editor", className)}>
   {#if children}
     {@render children()}
   {:else}

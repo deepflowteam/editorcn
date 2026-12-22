@@ -1,6 +1,9 @@
 import CodeBlockBase from "@tiptap/extension-code-block";
 
-import { SvelteNodeViewRenderer } from "../core/node-view.svelte";
+import {
+  ignoreWrapperMutation,
+  SvelteNodeViewRenderer,
+} from "../core/node-view.svelte";
 import { createHighlightPlugin } from "./highlight";
 import CodeBlockView from "./view.svelte";
 
@@ -28,7 +31,9 @@ export const CodeBlock = CodeBlockBase.extend({
   },
 
   addNodeView() {
-    return SvelteNodeViewRenderer(CodeBlockView);
+    return SvelteNodeViewRenderer(CodeBlockView, {
+      ignoreMutation: ignoreWrapperMutation,
+    });
   },
 
   addProseMirrorPlugins() {

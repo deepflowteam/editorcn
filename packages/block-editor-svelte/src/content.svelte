@@ -43,14 +43,14 @@
   });
 </script>
 
-<div class="block-editor relative ec-block-editor">
+<div class="block-editor relative flex flex-1 flex-col ec-block-editor">
   {#if editable.current}
     <DragHandle />
     <BubbleMenu editor={editable.current} />
   {/if}
   <div
     bind:this={element}
-    class="block-editor-content editorcn-content ec-block-editor-content"
+    class="block-editor-content editorcn-content flex-1 ec-block-editor-content"
     data-preset={context.preset}
     spellcheck={false}
   ></div>

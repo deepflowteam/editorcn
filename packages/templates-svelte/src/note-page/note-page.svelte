@@ -123,7 +123,7 @@
   </header>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
-    class="border-border/60 bg-card min-h-0 flex-1 cursor-text overflow-y-auto rounded-lg border"
+    class="border-border/60 bg-card dark:bg-background/60 min-h-0 flex-1 cursor-text overflow-y-auto rounded-lg border"
     onmousedown={(event) => {
       if (event.target === event.currentTarget) {
         event.preventDefault();
@@ -132,7 +132,7 @@
     }}
   >
     <div
-      class="mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 py-10 sm:px-10 sm:py-14"
+      class="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-4 px-3 py-10 sm:px-10 sm:py-14 [@media(hover:none)_and_(pointer:coarse)]:pb-0"
     >
       <Title
         bind:ref={titleInput}
@@ -142,7 +142,7 @@
         placeholder={titlePlaceholder}
         value={title}
       />
-      <BlockEditor.Root class="min-h-64" editor={editor.current} />
+      <BlockEditor.Root class="min-h-64 flex-1" editor={editor.current} />
     </div>
   </div>
 </article>

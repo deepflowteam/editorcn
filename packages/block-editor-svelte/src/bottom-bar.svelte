@@ -4,6 +4,21 @@
   export interface BottomBarProps {
     editor: Editor;
   }
+
+  const SCROLLABLE = /auto|scroll|overlay|hidden/;
+
+  const findScrollParent = (element: HTMLElement) => {
+    for (
+      let parent = element.parentElement;
+      parent && parent !== document.body && parent !== document.documentElement;
+      parent = parent.parentElement
+    ) {
+      if (SCROLLABLE.test(getComputedStyle(parent).overflowY)) {
+        return parent;
+      }
+    }
+    return null;
+  };
 </script>
 
 <script lang="ts">
@@ -29,16 +44,27 @@
       return;
     }
     const element = bar;
+    const scroller = findScrollParent(element);
+    let frame = 0;
     const update = () => {
-      const inset = window.innerHeight - viewport.height - viewport.offsetTop;
-      element.style.setProperty("--block-editor-keyboard-inset", `${Math.max(0, inset)}px`);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bottom = scroller
+          ? scroller.getBoundingClientRect().top + scroller.clientTop + scroller.clientHeight
+          : window.innerHeight;
+        const inset = bottom - viewport.offsetTop - viewport.height;
+        element.style.setProperty("--block-editor-keyboard-inset", `${Math.max(0, inset)}px`);
+      });
     };
     update();
     viewport.addEventListener("resize", update);
     viewport.addEventListener("scroll", update);
+    window.addEventListener("scroll", update, { capture: true, passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       viewport.removeEventListener("resize", update);
       viewport.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update, { capture: true });
     };
   });
 

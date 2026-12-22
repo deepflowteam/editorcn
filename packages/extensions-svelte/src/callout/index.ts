@@ -1,7 +1,10 @@
 import { InputRule, Node, isNodeActive, mergeAttributes } from "@tiptap/core";
 import { findWrapping } from "@tiptap/pm/transform";
 
-import { SvelteNodeViewRenderer } from "../core/node-view.svelte";
+import {
+  ignoreWrapperMutation,
+  SvelteNodeViewRenderer,
+} from "../core/node-view.svelte";
 import {
   ALERT_BY_VARIANT,
   alertToVariant,
@@ -171,7 +174,9 @@ export const Callout = Node.create<CalloutOptions>({
     };
   },
   addNodeView() {
-    return SvelteNodeViewRenderer(CalloutView);
+    return SvelteNodeViewRenderer(CalloutView, {
+      ignoreMutation: ignoreWrapperMutation,
+    });
   },
   addOptions() {
     return { HTMLAttributes: {} };

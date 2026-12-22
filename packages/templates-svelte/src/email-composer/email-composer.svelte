@@ -137,7 +137,7 @@
     variant="compact"
   >
     <div
-      class="border-border/60 bg-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border"
+      class="border-border/60 bg-card dark:bg-background/60 flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border"
     >
       <div class={ROW}>
         <label class={LABEL} for={`${id}-to`}>To</label>

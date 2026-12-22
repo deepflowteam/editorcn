@@ -11,7 +11,11 @@ import type {
   NodeViewRendererProps,
 } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
-import type { Decoration, DecorationSource } from "@tiptap/pm/view";
+import type {
+  Decoration,
+  DecorationSource,
+  ViewMutationRecord,
+} from "@tiptap/pm/view";
 import { mount, unmount } from "svelte";
 import type { Component } from "svelte";
 
@@ -19,6 +23,35 @@ import { captureDOMSelection } from "./capture-dom-selection";
 import { editorContexts } from "./editor-contexts";
 import { nodeViewContextKey } from "./node-view-context";
 import type { NodeViewContextValue } from "./node-view-context";
+
+const CONTENT = "[data-node-view-content-react]";
+const BOUNDARY = `${CONTENT}, .react-renderer`;
+
+const isContentSplit = (target: Node) =>
+  target instanceof Element &&
+  [...target.children].filter((child) => child.matches(CONTENT)).length > 1;
+
+/**
+ * An `ignoreMutation` option that skips DOM changes a block makes to its own
+ * wrapper and controls, and reads only edits to its content. Without it a
+ * phone keyboard can make ProseMirror re-create the block in a loop.
+ */
+export const ignoreWrapperMutation = ({
+  mutation,
+}: {
+  mutation: ViewMutationRecord;
+}) => {
+  if (mutation.type === "selection") {
+    return false;
+  }
+  const { target } = mutation;
+  const element = target instanceof Element ? target : target.parentElement;
+  const boundary = element?.closest(BOUNDARY);
+  if (boundary?.matches(CONTENT)) {
+    return mutation.type === "attributes" && boundary === target;
+  }
+  return !(mutation.type === "childList" && isContentSplit(target));
+};
 
 /** The props a node view component receives, like `ReactNodeViewProps`. */
 export interface SvelteNodeViewProps {
@@ -105,7 +138,9 @@ export class SvelteNodeView extends NodeView<
 
     const tag = this.options.as ?? (this.node.isInline ? "span" : "div");
     this.element = document.createElement(tag);
-    const className = `node-${this.node.type.name} ${this.options.className ?? ""}`;
+    // `react-renderer` as in `@tiptap/react`: the shared CSS and
+    // `ignoreWrapperMutation` look for it.
+    const className = `react-renderer node-${this.node.type.name} ${this.options.className ?? ""}`;
     this.element.classList.add(...className.trim().split(/\s+/));
 
     this.contentDOMElement = null;
