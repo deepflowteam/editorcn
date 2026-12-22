@@ -1,0 +1,70 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "description": "A Notion-style note page that people edit together in real time on Liveblocks: a shared title, a block editor with a slash menu and drag handles, named cursors, an avatar stack, a live status and a share button. Works with a public key and no backend.",
+  "devDependencies": [
+    "@liveblocks/client@^3.25.2",
+    "@lucide/svelte@>=1.0.0 <2.0.0",
+    "@tiptap/core@>=3.0.0 <4",
+    "@tiptap/extension-placeholder@>=3.0.0 <4",
+    "@tiptap/extension-task-item@>=3.0.0 <4",
+    "@tiptap/extension-task-list@>=3.0.0 <4",
+    "@tiptap/pm@>=3.0.0 <4",
+    "@tiptap/starter-kit@>=3.0.0 <4"
+  ],
+  "files": [
+    {
+      "content": "<script lang=\"ts\">\n  import { createGuestUser } from \"$COMPONENTS$/extensions/collaboration/index.js\";\n  import CollaborationRoom from \"$COMPONENTS$/extensions/collaboration/room.svelte\";\n\n  import { cn } from \"$UTILS$.js\";\n\n  import Loading from \"./loading.svelte\";\n  import Notes from \"./notes.svelte\";\n  import type { CollaborativeNotesProps } from \"./types\";\n\n  import \"$COMPONENTS$/block-editor/style.css\";\n  import \"$COMPONENTS$/extensions/collaboration/style.css\";\n  import \"$COMPONENTS$/extensions/toggle/style.css\";\n\n  let {\n    class: className,\n    initialContent,\n    onShare,\n    placeholder = \"Type / for commands…\",\n    titlePlaceholder = \"Untitled\",\n    user: userProp,\n    ...room\n  }: CollaborativeNotesProps = $props();\n\n  const guest = createGuestUser();\n  const user = $derived(userProp ?? guest);\n</script>\n\n<article\n  class={cn(\n    \"border-border/60 bg-muted/50 flex flex-col rounded-xl border p-1\",\n    className\n  )}\n>\n  <CollaborationRoom {...room} {user}>\n    {#snippet fallback()}\n      <Loading />\n    {/snippet}\n    <Notes {initialContent} {onShare} {placeholder} {titlePlaceholder} {user} />\n  </CollaborationRoom>\n</article>\n",
+      "target": "templates/collaborative-notes/collaborative-notes.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  import { usePresence } from \"$COMPONENTS$/extensions/collaboration/index.js\";\n  import CollaboratorAvatars from \"$COMPONENTS$/extensions/collaboration/avatars.svelte\";\n  import FileTextIcon from \"@lucide/svelte/icons/file-text\";\n  import LinkIcon from \"@lucide/svelte/icons/link\";\n\n  import { Button } from \"$UI$/button/index.js\";\n  import { cn } from \"$UTILS$.js\";\n\n  let {\n    onShare,\n    title,\n    titlePlaceholder,\n  }: {\n    onShare?: () => void;\n    title: string;\n    titlePlaceholder: string;\n  } = $props();\n\n  const presence = usePresence();\n  const live = $derived(presence.status === \"connected\");\n</script>\n\n<header\n  class=\"text-muted-foreground flex min-h-9 items-center justify-between gap-3 px-2.5 pb-1 text-xs\"\n>\n  <div class=\"flex min-w-0 items-center gap-1.5\">\n    <FileTextIcon aria-hidden=\"true\" class=\"size-3.5 shrink-0\" />\n    <span class=\"text-foreground truncate font-medium\">\n      {title.trim() || titlePlaceholder}\n    </span>\n  </div>\n  <div class=\"flex shrink-0 items-center gap-3\">\n    <span class=\"flex shrink-0 items-center gap-1.5\" role=\"status\">\n      <span\n        aria-hidden=\"true\"\n        class={cn(\n          \"size-1.5 rounded-full\",\n          live ? \"bg-emerald-500\" : \"animate-pulse bg-amber-500\"\n        )}\n      ></span>\n      {live ? \"Live\" : \"Reconnecting…\"}\n    </span>\n    <CollaboratorAvatars class=\"hidden sm:flex\" />\n    {#if onShare}\n      <Button class=\"h-7 px-2\" onclick={onShare} size=\"sm\" variant=\"ghost\">\n        <LinkIcon />\n        Share\n      </Button>\n    {/if}\n  </div>\n</header>\n",
+      "target": "templates/collaborative-notes/header.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "export { default as CollaborativeNotes } from \"./collaborative-notes.svelte\";\nexport type { CollaborativeNotesProps } from \"./types\";\n",
+      "target": "templates/collaborative-notes/index.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "<div class=\"h-9\"></div>\n<div\n  class=\"border-border/60 bg-card dark:bg-background/60 min-h-96 flex-1 animate-pulse rounded-lg border motion-reduce:animate-none\"\n></div>\n",
+      "target": "templates/collaborative-notes/loading.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "import { useCollaborationRoom } from \"$COMPONENTS$/extensions/collaboration/index.js\";\nimport type { LiveObject, LsonObject } from \"@liveblocks/client\";\nimport { untrack } from \"svelte\";\n\n/** The page title, shared through the room's storage. */\nexport const useNoteTitle = () => {\n  const room = useCollaborationRoom();\n  let root = $state.raw<LiveObject<LsonObject> | null>(null);\n  let title = $state(\"\");\n\n  $effect(() => {\n    let active = true;\n    let unsubscribe: (() => void) | undefined;\n    const load = async () => {\n      const storage = await room.getStorage();\n      if (!active) {\n        return;\n      }\n      const live = storage.root as LiveObject<LsonObject>;\n      const read = () => {\n        untrack(() => {\n          const value = live.get(\"title\");\n          title = typeof value === \"string\" ? value : \"\";\n        });\n      };\n      root = live;\n      read();\n      unsubscribe = room.subscribe(live, read);\n    };\n    void load();\n    return () => {\n      active = false;\n      unsubscribe?.();\n    };\n  });\n\n  return {\n    get loaded() {\n      return root !== null;\n    },\n    get value() {\n      return title;\n    },\n    set value(next: string) {\n      root?.set(\"title\", next);\n    },\n  };\n};\n",
+      "target": "templates/collaborative-notes/note-title.svelte.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  import {\n    BlockEditor,\n    createEditor,\n    getSlashCommandSuggestion,\n    SlashCommand,\n  } from \"$COMPONENTS$/block-editor/index.js\";\n  import { useCollaboration } from \"$COMPONENTS$/extensions/collaboration/index.js\";\n  import type { CollaborationUser } from \"$COMPONENTS$/extensions/collaboration/index.js\";\n  import type { Content } from \"@tiptap/core\";\n  import { Placeholder } from \"@tiptap/extension-placeholder\";\n  import { Selection } from \"@tiptap/pm/state\";\n\n  import Header from \"./header.svelte\";\n  import Loading from \"./loading.svelte\";\n  import { useNoteTitle } from \"./note-title.svelte\";\n  import Title from \"./title.svelte\";\n  import { NOTE_EXTENSIONS, SLASH_ITEMS } from \"./utils\";\n\n  interface NotesProps {\n    initialContent?: Content;\n    onShare?: () => void;\n    placeholder: string;\n    titlePlaceholder: string;\n    user: CollaborationUser;\n  }\n\n  let { initialContent, onShare, placeholder, titlePlaceholder, user }: NotesProps =\n    $props();\n\n  let titleInput = $state<HTMLTextAreaElement | null>(null);\n  const title = useNoteTitle();\n  const collaboration = useCollaboration(() => ({ initialContent, user }));\n\n  // svelte-ignore state_referenced_locally\n  const options = { placeholder };\n\n  const editor = createEditor({\n    editorProps: {\n      attributes: { \"aria-label\": \"Page content\" },\n      handleKeyDown: (view, event) => {\n        const { selection } = view.state;\n        const atStart =\n          selection.empty &&\n          selection.from === Selection.atStart(view.state.doc).from;\n        if (event.key === \"ArrowUp\" && atStart) {\n          const input = titleInput;\n          input?.focus();\n          input?.setSelectionRange(input.value.length, input.value.length);\n          return true;\n        }\n        return false;\n      },\n    },\n    extensions: [\n      ...NOTE_EXTENSIONS,\n      collaboration,\n      Placeholder.configure({ placeholder: options.placeholder }),\n      SlashCommand.configure({\n        suggestion: getSlashCommandSuggestion(SLASH_ITEMS),\n      }),\n    ],\n  });\n</script>\n\n{#if title.loaded}\n  <Header {onShare} title={title.value} {titlePlaceholder} />\n  <!-- svelte-ignore a11y_no_static_element_interactions -->\n  <div\n    class=\"border-border/60 bg-card dark:bg-background/60 min-h-0 flex-1 cursor-text overflow-y-auto rounded-lg border\"\n    onmousedown={(event) => {\n      if (event.target === event.currentTarget) {\n        event.preventDefault();\n        editor.current?.commands.focus(\"end\");\n      }\n    }}\n  >\n    <div\n      class=\"mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 py-10 sm:px-10 sm:py-14\"\n    >\n      <Title\n        bind:ref={titleInput}\n        onChange={(value) => (title.value = value)}\n        onExit={() => editor.current?.commands.focus(\"start\")}\n        placeholder={titlePlaceholder}\n        value={title.value}\n      />\n      <BlockEditor.Root class=\"min-h-64\" editor={editor.current} />\n    </div>\n  </div>\n{:else}\n  <Loading />\n{/if}\n",
+      "target": "templates/collaborative-notes/notes.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "<script lang=\"ts\">\n  interface TitleProps {\n    onChange: (value: string) => void;\n    onExit: () => void;\n    placeholder: string;\n    ref?: HTMLTextAreaElement | null;\n    value: string;\n  }\n\n  let {\n    onChange,\n    onExit,\n    placeholder,\n    ref = $bindable(null),\n    value,\n  }: TitleProps = $props();\n</script>\n\n<textarea\n  bind:this={ref}\n  aria-label=\"Title\"\n  class=\"placeholder:text-muted-foreground/50 field-sizing-content w-full resize-none overflow-hidden bg-transparent pl-8 text-3xl leading-tight font-semibold tracking-tight text-balance outline-none sm:text-4xl\"\n  oninput={(event) => onChange(event.currentTarget.value.replaceAll(\"\\n\", \" \"))}\n  onkeydown={(event) => {\n    if (event.isComposing) {\n      return;\n    }\n    const { selectionStart } = event.currentTarget;\n    if (\n      event.key === \"Enter\" ||\n      (event.key === \"ArrowDown\" && selectionStart === value.length)\n    ) {\n      event.preventDefault();\n      onExit();\n    }\n  }}\n  {placeholder}\n  rows={1}\n  {value}\n></textarea>\n",
+      "target": "templates/collaborative-notes/title.svelte",
+      "type": "registry:component"
+    },
+    {
+      "content": "import type { CollaborationUser } from \"$COMPONENTS$/extensions/collaboration/index.js\";\nimport type { ClientOptions } from \"@liveblocks/client\";\nimport type { Content } from \"@tiptap/core\";\n\n/** Takes `publicApiKey` or `authEndpoint`, and any other Liveblocks client option. */\nexport type CollaborativeNotesProps = ClientOptions & {\n  class?: string;\n  initialContent?: Content;\n  onShare?: () => void;\n  placeholder?: string;\n  roomId: string;\n  titlePlaceholder?: string;\n  user?: CollaborationUser;\n};\n",
+      "target": "templates/collaborative-notes/types.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "import { defaultSlashCommandItems } from \"$COMPONENTS$/block-editor/index.js\";\nimport type { SlashCommandSuggestionItem } from \"$COMPONENTS$/block-editor/index.js\";\nimport {\n  Toggle,\n  toggleSlashCommandItem,\n} from \"$COMPONENTS$/extensions/toggle/index.js\";\nimport { TaskItem } from \"@tiptap/extension-task-item\";\nimport { TaskList } from \"@tiptap/extension-task-list\";\nimport { StarterKit } from \"@tiptap/starter-kit\";\n\nexport const SLASH_ITEMS: SlashCommandSuggestionItem[] = [\n  ...defaultSlashCommandItems,\n  toggleSlashCommandItem,\n];\n\nexport const NOTE_EXTENSIONS = [\n  StarterKit.configure({\n    heading: { levels: [1, 2, 3] },\n    link: { openOnClick: false },\n    undoRedo: false,\n  }),\n  TaskList,\n  TaskItem.configure({ nested: true }),\n  Toggle,\n];\n",
+      "target": "templates/collaborative-notes/utils.ts",
+      "type": "registry:component"
+    }
+  ],
+  "name": "collaborative-notes",
+  "title": "Collaborative Notes",
+  "type": "registry:block",
+  "registryDependencies": [
+    "button",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/collaboration.json",
+    "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/toggle.json"
+  ]
+}

@@ -1259,6 +1259,331 @@
       "type": "registry:component"
     },
     {
+      "description": "Live co-editing on Liveblocks. People in the same room edit together, with named cursors, highlighted selections and an avatar stack of who is in the document, styled with your theme. Works with a public key and no backend, or with your own auth endpoint for real names and avatars.",
+      "devDependencies": [
+        "@liveblocks/client@^3.25.2",
+        "@liveblocks/yjs@^3.25.2",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/extension-collaboration-caret@>=3.0.0 <4",
+        "@tiptap/extension-collaboration@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/suggestion@>=3.0.0 <4",
+        "@tiptap/y-tiptap@^3.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0",
+        "y-protocols@^1.0.6",
+        "yjs@^13.6.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/collaboration/avatar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/avatars.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/carets.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/overflow.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/presence.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/room-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/room.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/style.css",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/use-collaboration.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/collaboration/user.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "collaboration",
+      "title": "Collaboration",
+      "type": "registry:component"
+    },
+    {
+      "description": "An embed block for audio, image, video and YouTube media, with a placeholder and link entry. Insert one from the slash menu.",
+      "devDependencies": [
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.30.5 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.0.0"
+      ],
+      "files": [
+        {
+          "target": "extensions/core/capture-dom-selection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/commands.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/detection.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-contexts.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/editor-state.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/icon.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/labels.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-context.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view-wrapper.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/node-view.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/toolbar-provider.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/core/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/actions.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/block.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/form.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/kinds.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/markdown.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/media.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/placeholder.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/slash-command-item.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/toolbar.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/embed/view.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/button.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-item.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-menu.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill-indicator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-pill.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/dropdown-separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/floating.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/input.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover-content.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/popover.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/separator.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/tooltip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/use-floating.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "extensions/ui/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "embed",
+      "title": "Embed",
+      "type": "registry:component"
+    },
+    {
       "description": "Insert Unicode emoji by :shortcode:, from an inline suggestion list that searches names and keywords, or from a toolbar picker with categories, search, recents, and skin tones.",
       "devDependencies": [
         "@lucide/svelte@>=1.0.0 <2.0.0",
@@ -2340,6 +2665,66 @@
       "type": "registry:component"
     },
     {
+      "description": "A Notion-style note page that people edit together in real time on Liveblocks: a shared title, a block editor with a slash menu and drag handles, named cursors, an avatar stack, a live status and a share button. Works with a public key and no backend.",
+      "devDependencies": [
+        "@liveblocks/client@^3.25.2",
+        "@lucide/svelte@>=1.0.0 <2.0.0",
+        "@tiptap/core@>=3.0.0 <4",
+        "@tiptap/extension-placeholder@>=3.0.0 <4",
+        "@tiptap/extension-task-item@>=3.0.0 <4",
+        "@tiptap/extension-task-list@>=3.0.0 <4",
+        "@tiptap/pm@>=3.0.0 <4",
+        "@tiptap/starter-kit@>=3.0.0 <4"
+      ],
+      "files": [
+        {
+          "target": "templates/collaborative-notes/collaborative-notes.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/header.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/loading.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/note-title.svelte.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/notes.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/title.svelte",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "target": "templates/collaborative-notes/utils.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "collaborative-notes",
+      "registryDependencies": [
+        "button",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/collaboration.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/toggle.json"
+      ],
+      "title": "Collaborative Notes",
+      "type": "registry:block"
+    },
+    {
       "description": "A comment thread with avatars, relative times, emoji reactions, a delete menu, and an editor composer with onPost, onReact, and onDelete hooks.",
       "devDependencies": [
         "@lucide/svelte@>=1.0.0 <2.0.0",
@@ -2431,7 +2816,7 @@
       "type": "registry:block"
     },
     {
-      "description": "The full block editor from the editorcn homepage: a slash menu and drag handles plus callouts, toggles, Mermaid diagrams, code blocks, tables, images, task lists, mentions, Markdown and paste cleanup.",
+      "description": "The full block editor from the editorcn homepage: a slash menu and drag handles plus callouts, toggles, Mermaid diagrams, code blocks, tables, images, media embeds, task lists, mentions, Markdown and paste cleanup.",
       "devDependencies": [
         "@tiptap/core@>=3.0.0 <4",
         "@tiptap/extension-color@>=3.0.0 <4",
@@ -2466,6 +2851,7 @@
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/block-editor.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/callout.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/code-block.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/embed.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/image-placeholder.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/markdown.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mention.json",
@@ -2478,7 +2864,7 @@
       "type": "registry:block"
     },
     {
-      "description": "The full toolbar editor from the editorcn homepage: every toolbar control plus callouts, Mermaid diagrams, code blocks, tables, images, embeds, mentions, Markdown and paste cleanup.",
+      "description": "The full toolbar editor from the editorcn homepage: every toolbar control plus callouts, Mermaid diagrams, code blocks, tables, images, media embeds, mentions, Markdown and paste cleanup.",
       "devDependencies": [
         "@tiptap/core@>=3.0.0 <4",
         "@tiptap/extension-character-count@>=3.0.0 <4",
@@ -2513,6 +2899,7 @@
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/callout.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/code-block.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/editor.json",
+        "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/embed.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/image-placeholder.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/markdown.json",
         "https://raw.githubusercontent.com/deepflowteam/editorcn/main/apps/web/public/r/svelte/presets/compact/mention.json",
