@@ -15,6 +15,7 @@ This fork of [shadcn-labs/editorcn](https://github.com/shadcn-labs/editorcn) (MI
 | `scripts/inline-presets-dist.ts`                 | Inlines slots left in the `.d.ts` files that `svelte-package` writes                                                         |
 | `scripts/registry/svelte.ts`, `svelte-verify.ts` | Build and verify `apps/web/public/r/svelte/` (one item per React item, every preset); run by `pnpm build:registry`           |
 | `scripts/upstream-report.ts`                     | Lists upstream changes and the Svelte files that mirror them                                                                 |
+| `scripts/editorcn-sync.mjs`                      | Installs or updates registry items in one folder of a project (see [Install into one folder](#install-into-one-folder))      |
 | `.github/workflows/upstream-sync.yml`            | Daily upstream sync pull request                                                                                             |
 
 Each package's README covers its API and its differences from React.
@@ -32,6 +33,23 @@ npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/edit
 ```
 
 The registry is generated into `apps/web/public/r/svelte/` and served straight from this repository's `main` branch, so a push publishes it. For presets use `…/r/svelte/presets/<compact|sharp|soft>/<name>.json`. If the fork gets its own site, serve the same folder there and update the URLs.
+
+## Install into one folder
+
+`shadcn-svelte add` spreads the items over your `components` folder (`editor/`, `extensions/`, `templates/`) and resolves the placeholders through your aliases. `scripts/editorcn-sync.mjs` instead keeps everything in one folder (`<components alias>/editorcn/`) that it rewrites on every run, which suits a workspace UI package (a monorepo's `packages/ui`) and makes updates repeatable. It follows the same pattern as the sync scripts of [mapcn](https://github.com/deepflowteam/mapcn) and [tablecn](https://github.com/deepflowteam/tablecn). Copy it into the project and run it from the folder that holds `components.json`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/deepflowteam/editorcn/main/scripts/editorcn-sync.mjs -o scripts/editorcn.mjs
+node scripts/editorcn.mjs editor image-placeholder table   # or bun; later runs repeat the same items
+```
+
+- It reads the registry from GitHub (`--ref <branch|tag|commit>`, default `main`) or from a local checkout (`--from ../editorcn`), follows the registry dependencies between items, and writes the commit to `editorcn/.version` and the items to `editorcn/.items`. `--preset <compact|sharp|soft>` picks a preset.
+- `$COMPONENTS$`, `$UI$` and `$UTILS$` become relative paths (to the folder itself, to the shadcn-svelte components and to the utils file, found through the aliases of `components.json`, including a package's `exports` map such as `@acme/ui/components`). Missing shadcn-svelte components are listed, not installed.
+- Missing npm packages are added with the project's package manager; `@tiptap/*` packages get the range `@tiptap/core` already has, so one Tiptap version is installed.
+- The items' animations and keyframes, and a Tailwind `@source` for the folder's `.ts` files, go to the stylesheet of `components.json` between `editorcn:start` and `editorcn:end` comments.
+- `README.md` in the folder is kept, and the MIT `LICENSE` is copied next to the code.
+
+The script only reads the published registry, so it needs no change when items are added; keep its placeholder handling in step with `scripts/registry/svelte.ts`.
 
 ## Keeping up with upstream
 
