@@ -48,8 +48,8 @@
         {...props}
         active={active.current}
         class={className}
-        title="Embed YouTube video"
-        aria-label="Embed YouTube video"
+        title={context.labels.youtubeControlLabel}
+        aria-label={context.labels.youtubeControlLabel}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -71,12 +71,12 @@
   </DialogTrigger>
   <DialogContent showCloseButton={false}>
     <DialogHeader>
-      <DialogTitle>Embed YouTube video</DialogTitle>
-      <DialogDescription>Paste a YouTube video URL or ID.</DialogDescription>
+      <DialogTitle>{context.labels.youtubeControlLabel}</DialogTitle>
+      <DialogDescription>{context.labels.youtubeDialogDescription}</DialogDescription>
     </DialogHeader>
-    <Input bind:value={url} placeholder="https://youtube.com/watch?v=..." {onkeydown} />
+    <Input bind:value={url} placeholder={context.labels.youtubeInputPlaceholder} {onkeydown} />
     <DialogFooter>
-      <DialogClose>Cancel</DialogClose>
+      <DialogClose>{context.labels.dialogCancelLabel}</DialogClose>
       <!-- Close explicitly: inserting clears `url`, which disables this button
         before bits-ui's own click handler would close the dialog. -->
       <DialogClose
@@ -87,7 +87,7 @@
           open = false;
         }}
       >
-        Insert
+        {context.labels.dialogInsertLabel}
       </DialogClose>
     </DialogFooter>
   </DialogContent>

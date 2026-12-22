@@ -37,29 +37,29 @@
   };
 
   const TEXT_COLORS = [
-    { color: "#0f172a", label: "Foreground" },
-    { color: "#ef4444", label: "Red" },
-    { color: "#f97316", label: "Orange" },
-    { color: "#f59e0b", label: "Amber" },
-    { color: "#22c55e", label: "Green" },
-    { color: "#0ea5e9", label: "Sky" },
-    { color: "#3b82f6", label: "Blue" },
-    { color: "#6366f1", label: "Indigo" },
-    { color: "#a855f7", label: "Purple" },
-    { color: "#ec4899", label: "Pink" },
+    { color: "#0f172a", label: "Foreground", labelKey: "colorForeground" },
+    { color: "#ef4444", label: "Red", labelKey: "colorRed" },
+    { color: "#f97316", label: "Orange", labelKey: "colorOrange" },
+    { color: "#f59e0b", label: "Amber", labelKey: "colorAmber" },
+    { color: "#22c55e", label: "Green", labelKey: "colorGreen" },
+    { color: "#0ea5e9", label: "Sky", labelKey: "colorSky" },
+    { color: "#3b82f6", label: "Blue", labelKey: "colorBlue" },
+    { color: "#6366f1", label: "Indigo", labelKey: "colorIndigo" },
+    { color: "#a855f7", label: "Purple", labelKey: "colorPurple" },
+    { color: "#ec4899", label: "Pink", labelKey: "colorPink" },
   ] as const;
 
   const HIGHLIGHT_COLORS = [
-    { color: "#fef08a", label: "Yellow" },
-    { color: "#fed7aa", label: "Orange" },
-    { color: "#fecaca", label: "Red" },
-    { color: "#fbcfe8", label: "Pink" },
-    { color: "#e9d5ff", label: "Purple" },
-    { color: "#ddd6fe", label: "Violet" },
-    { color: "#bfdbfe", label: "Blue" },
-    { color: "#a5f3fc", label: "Cyan" },
-    { color: "#99f6e4", label: "Teal" },
-    { color: "#bbf7d0", label: "Green" },
+    { color: "#fef08a", label: "Yellow", labelKey: "colorYellow" },
+    { color: "#fed7aa", label: "Orange", labelKey: "colorOrange" },
+    { color: "#fecaca", label: "Red", labelKey: "colorRed" },
+    { color: "#fbcfe8", label: "Pink", labelKey: "colorPink" },
+    { color: "#e9d5ff", label: "Purple", labelKey: "colorPurple" },
+    { color: "#ddd6fe", label: "Violet", labelKey: "colorViolet" },
+    { color: "#bfdbfe", label: "Blue", labelKey: "colorBlue" },
+    { color: "#a5f3fc", label: "Cyan", labelKey: "colorCyan" },
+    { color: "#99f6e4", label: "Teal", labelKey: "colorTeal" },
+    { color: "#bbf7d0", label: "Green", labelKey: "colorGreen" },
   ] as const;
 
   interface ColorChain {
@@ -72,7 +72,9 @@
 </script>
 
 <script lang="ts">
+  import { findRichTextEditorContext } from "../core/context";
   import { useEditorState } from "../core/editor.svelte";
+  import { DEFAULT_LABELS } from "../core/labels";
   import {
     Button,
     ColorSwatch,
@@ -83,6 +85,18 @@
   } from "../ui";
 
   let { editor }: { editor: Editor } = $props();
+
+  const context = findRichTextEditorContext();
+  const labels = $derived(context?.labels ?? DEFAULT_LABELS);
+
+  // Recent colours keep the label they were saved with; show the current
+  // language's name when the colour is one of ours.
+  const recentLabel = (item: RecentColor): string => {
+    const known = (item.type === "text" ? TEXT_COLORS : HIGHLIGHT_COLORS).find(
+      (entry) => entry.color === item.color
+    );
+    return known ? labels[known.labelKey] : item.label;
+  };
 
   let open = $state(false);
   let recent = $state<RecentColor[]>(readRecentColors());
@@ -144,7 +158,7 @@
       active={Boolean(textColor || highlightColor)}
       onmousedown={(e) => e.preventDefault()}
       onclick={() => (open = !open)}
-      title="Text color"
+      title={labels.colorControlLabel}
     >
       <Icon>
         <svg
@@ -175,7 +189,7 @@
       <Dropdown variant="color">
         {#if recent.length > 0}
           <div class="rte-bubble-color-section flex flex-col ec-rte-bubble-color-section">
-            <span class="rte-bubble-color-label ec-rte-bubble-color-label">Recently Used</span>
+            <span class="rte-bubble-color-label ec-rte-bubble-color-label">{labels.colorRecentLabel}</span>
             <div
               class="rte-bubble-color-recent flex flex-wrap justify-center ec-rte-bubble-color-recent"
             >
@@ -183,14 +197,14 @@
                 <ColorSwatch
                   variant={item.type}
                   color={item.color}
-                  label={item.label}
+                  label={recentLabel(item)}
                   active={item.type === "text"
                     ? textColor === item.color
                     : highlightColor === item.color}
                   onSelect={() =>
                     item.type === "text"
-                      ? selectText(item.color, item.label)
-                      : selectHighlight(item.color, item.label)}
+                      ? selectText(item.color, recentLabel(item))
+                      : selectHighlight(item.color, recentLabel(item))}
                 />
               {/each}
             </div>
@@ -201,15 +215,15 @@
             <DropdownSeparator />
           {/if}
           <div class="rte-bubble-color-section flex flex-col ec-rte-bubble-color-section">
-            <span class="rte-bubble-color-label ec-rte-bubble-color-label">Text Color</span>
+            <span class="rte-bubble-color-label ec-rte-bubble-color-label">{labels.colorTextLabel}</span>
             <div class="rte-bubble-color-grid grid ec-rte-bubble-color-grid justify-center">
               {#each TEXT_COLORS as item (item.color)}
                 <ColorSwatch
                   variant="text"
                   color={item.color}
-                  label={item.label}
+                  label={labels[item.labelKey]}
                   active={textColor === item.color}
-                  onSelect={() => selectText(item.color, item.label)}
+                  onSelect={() => selectText(item.color, labels[item.labelKey])}
                 />
               {/each}
             </div>
@@ -220,15 +234,15 @@
             <DropdownSeparator />
           {/if}
           <div class="rte-bubble-color-section flex flex-col ec-rte-bubble-color-section">
-            <span class="rte-bubble-color-label ec-rte-bubble-color-label">Highlight Color</span>
+            <span class="rte-bubble-color-label ec-rte-bubble-color-label">{labels.colorHighlightLabel}</span>
             <div class="rte-bubble-color-grid grid ec-rte-bubble-color-grid justify-center">
               {#each HIGHLIGHT_COLORS as item (item.color)}
                 <ColorSwatch
                   variant="highlight"
                   color={item.color}
-                  label={item.label}
+                  label={labels[item.labelKey]}
                   active={highlightColor === item.color}
-                  onSelect={() => selectHighlight(item.color, item.label)}
+                  onSelect={() => selectHighlight(item.color, labels[item.labelKey])}
                 />
               {/each}
             </div>

@@ -27,14 +27,19 @@
     right: "ew-resize",
   };
 
-  const capitalize = (value: string) =>
-    `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
+  const ALIGN_LABELS = {
+    center: "embedAlignCenterLabel",
+    left: "embedAlignLeftLabel",
+    right: "embedAlignRightLabel",
+  } as const;
 </script>
 
 <script lang="ts">
   import { onDestroy } from "svelte";
 
+  import { findRichTextEditorContext } from "../core/context";
   import { useEditorState } from "../core/editor.svelte";
+  import { DEFAULT_LABELS } from "../core/labels";
   import NodeViewWrapper from "../core/node-view-wrapper.svelte";
   import AlignIcon from "../icons/align-icon.svelte";
   import DeleteEmbedIcon from "../icons/delete-embed-icon.svelte";
@@ -58,6 +63,11 @@
     watchUrl,
     onSrcChange,
   }: ResizableNodeViewProps = $props();
+
+  // Node views get the editor's contexts through `editorContexts`; outside a
+  // `RichTextEditor.Root` the English defaults apply.
+  const context = findRichTextEditorContext();
+  const labels = $derived(context?.labels ?? DEFAULT_LABELS);
 
   const SELECTOR_BUTTON =
     "rte-embed-selector-btn inline-flex ec-rte-embed-selector-btn cursor-pointer items-center justify-center";
@@ -264,7 +274,7 @@
         bind:this={input}
         type="text"
         bind:value={urlInput}
-        placeholder="Paste YouTube URL or video ID..."
+        placeholder={labels.embedUrlPlaceholder}
         class="rte-embed-selector-input ec-rte-embed-selector-input outline-none"
         onkeydown={onInputKeydown}
       />
@@ -276,10 +286,10 @@
           "rte-embed-selector-btn--save ec-rte-embed-selector-btn-save"
         )}
       >
-        Save
+        {labels.embedSaveLabel}
       </button>
       <button type="button" onclick={() => (isEditingUrl = false)} class={SELECTOR_BUTTON}>
-        Cancel
+        {labels.embedCancelLabel}
       </button>
     </div>
   {:else}
@@ -287,8 +297,8 @@
       {#each ALIGNMENTS as dir (dir)}
         <button
           type="button"
-          title={`Align ${capitalize(dir)}`}
-          aria-label={`Align ${capitalize(dir)}`}
+          title={labels[ALIGN_LABELS[dir]]}
+          aria-label={labels[ALIGN_LABELS[dir]]}
           class={cn(
             SELECTOR_BUTTON,
             align === dir &&
@@ -325,8 +335,8 @@
       {#if videoSrc || nodeSrc}
         <button
           type="button"
-          title="Edit URL"
-          aria-label="Edit URL"
+          title={labels.embedEditUrlLabel}
+          aria-label={labels.embedEditUrlLabel}
           class={SELECTOR_BUTTON}
           onclick={() => {
             urlInput = videoSrc || nodeSrc || "";
@@ -339,8 +349,8 @@
       {#if watchUrl}
         <button
           type="button"
-          title="Open video in YouTube"
-          aria-label="Open video in YouTube"
+          title={labels.embedOpenInYouTubeLabel}
+          aria-label={labels.embedOpenInYouTubeLabel}
           class={SELECTOR_BUTTON}
           onclick={() => window.open(watchUrl, "_blank")}
         >
@@ -350,8 +360,8 @@
       {#if deleteNode}
         <button
           type="button"
-          title="Delete Embed"
-          aria-label="Delete Embed"
+          title={labels.embedDeleteLabel}
+          aria-label={labels.embedDeleteLabel}
           class={cn(
             SELECTOR_BUTTON,
             "rte-embed-selector-btn--danger ec-rte-embed-selector-btn-danger"

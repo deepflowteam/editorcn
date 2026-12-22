@@ -2,10 +2,15 @@
   import { untrack } from "svelte";
 
   import type { SvelteNodeViewProps } from "../core/node-view.svelte";
+  import { findRichTextEditorContext } from "../core/context";
+  import { DEFAULT_LABELS } from "../core/labels";
   import ResizableNodeView from "../extensions/resizable-node-view.svelte";
   import { loadTwitterScript } from "./twitter-widgets";
 
   let props: SvelteNodeViewProps = $props();
+
+  const context = findRichTextEditorContext();
+  const labels = $derived(context?.labels ?? DEFAULT_LABELS);
 
   let container = $state<HTMLDivElement | null>(null);
   let loading = $state(true);
@@ -102,12 +107,12 @@
 
 <ResizableNodeView {...props} lockAspect={false} minWidth={300} maxWidth={1200}>
   {#if loading}
-    <div class="rte-embed-loading ec-rte-embed-loading">Loading tweet...</div>
+    <div class="rte-embed-loading ec-rte-embed-loading">{labels.tweetLoading}</div>
   {/if}
   {#if !loading && failed}
     <div class="rte-embed-error">
-      <p>Couldn't load this tweet.</p>
-      <button type="button" onclick={handleRetry}>Retry</button>
+      <p>{labels.tweetLoadError}</p>
+      <button type="button" onclick={handleRetry}>{labels.tweetRetry}</button>
     </div>
   {/if}
   <div bind:this={container}></div>

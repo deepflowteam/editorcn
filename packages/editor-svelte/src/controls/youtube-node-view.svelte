@@ -21,10 +21,15 @@
 </script>
 
 <script lang="ts">
+  import { findRichTextEditorContext } from "../core/context";
+  import { DEFAULT_LABELS } from "../core/labels";
   import type { SvelteNodeViewProps } from "../core/node-view.svelte";
   import ResizableNodeView from "../extensions/resizable-node-view.svelte";
 
   let props: SvelteNodeViewProps = $props();
+
+  const context = findRichTextEditorContext();
+  const labels = $derived(context?.labels ?? DEFAULT_LABELS);
 
   const rawSrc = $derived((props.node.attrs.src as string | null) || "");
   const videoId = $derived(getYouTubeId(rawSrc) || rawSrc);
@@ -52,7 +57,7 @@
     src={`https://www.youtube-nocookie.com/embed/${videoId}`}
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen
-    title="YouTube video"
+    title={labels.youtubeVideoTitle}
     class="rte-embed-iframe"
   ></iframe>
 </ResizableNodeView>

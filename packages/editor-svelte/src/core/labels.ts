@@ -37,6 +37,50 @@ export interface RichTextEditorLabels {
   linkEditorExternalLink: string;
   linkEditorInternalLink: string;
   linkEditorSave: string;
+  // dialogs (YouTube, Tweet)
+  dialogCloseLabel: string;
+  dialogCancelLabel: string;
+  dialogInsertLabel: string;
+  youtubeControlLabel: string;
+  youtubeDialogDescription: string;
+  youtubeInputPlaceholder: string;
+  youtubeVideoTitle: string;
+  twitterControlLabel: string;
+  twitterDialogDescription: string;
+  twitterInputPlaceholder: string;
+  twitterInvalidUrl: string;
+  tweetLoading: string;
+  tweetLoadError: string;
+  tweetRetry: string;
+  // embed toolbar (resizable node view)
+  embedAlignLeftLabel: string;
+  embedAlignCenterLabel: string;
+  embedAlignRightLabel: string;
+  embedEditUrlLabel: string;
+  embedOpenInYouTubeLabel: string;
+  embedDeleteLabel: string;
+  embedUrlPlaceholder: string;
+  embedSaveLabel: string;
+  embedCancelLabel: string;
+  // bubble menu color selector
+  colorControlLabel: string;
+  colorRecentLabel: string;
+  colorTextLabel: string;
+  colorHighlightLabel: string;
+  colorForeground: string;
+  colorRed: string;
+  colorOrange: string;
+  colorAmber: string;
+  colorYellow: string;
+  colorGreen: string;
+  colorTeal: string;
+  colorCyan: string;
+  colorSky: string;
+  colorBlue: string;
+  colorIndigo: string;
+  colorViolet: string;
+  colorPurple: string;
+  colorPink: string;
 }
 
 export const DEFAULT_LABELS: RichTextEditorLabels = {
@@ -50,6 +94,36 @@ export const DEFAULT_LABELS: RichTextEditorLabels = {
   clearFormattingControlLabel: "Clear formatting",
   codeBlockControlLabel: "Code block",
   codeControlLabel: "Code",
+  colorAmber: "Amber",
+  colorBlue: "Blue",
+  colorControlLabel: "Text color",
+  colorCyan: "Cyan",
+  colorForeground: "Foreground",
+  colorGreen: "Green",
+  colorHighlightLabel: "Highlight Color",
+  colorIndigo: "Indigo",
+  colorOrange: "Orange",
+  colorPink: "Pink",
+  colorPurple: "Purple",
+  colorRecentLabel: "Recently Used",
+  colorRed: "Red",
+  colorSky: "Sky",
+  colorTeal: "Teal",
+  colorTextLabel: "Text Color",
+  colorViolet: "Violet",
+  colorYellow: "Yellow",
+  dialogCancelLabel: "Cancel",
+  dialogCloseLabel: "Close",
+  dialogInsertLabel: "Insert",
+  embedAlignCenterLabel: "Align Center",
+  embedAlignLeftLabel: "Align Left",
+  embedAlignRightLabel: "Align Right",
+  embedCancelLabel: "Cancel",
+  embedDeleteLabel: "Delete Embed",
+  embedEditUrlLabel: "Edit URL",
+  embedOpenInYouTubeLabel: "Open video in YouTube",
+  embedSaveLabel: "Save",
+  embedUrlPlaceholder: "Paste YouTube URL or video ID...",
   h1ControlLabel: "Heading 1",
   h2ControlLabel: "Heading 2",
   h3ControlLabel: "Heading 3",
@@ -74,7 +148,18 @@ export const DEFAULT_LABELS: RichTextEditorLabels = {
   tasksControlLabel: "Task list",
   tasksLiftLabel: "Increase task level",
   tasksSinkLabel: "Decrease task level",
+  tweetLoadError: "Couldn't load this tweet.",
+  tweetLoading: "Loading tweet...",
+  tweetRetry: "Retry",
+  twitterControlLabel: "Embed Tweet",
+  twitterDialogDescription: "Paste a tweet URL or ID.",
+  twitterInputPlaceholder: "https://x.com/user/status/...",
+  twitterInvalidUrl: "That doesn't look like a valid tweet URL or ID.",
   underlineControlLabel: "Underline",
   undoControlLabel: "Undo",
   unlinkControlLabel: "Remove link",
+  youtubeControlLabel: "Embed YouTube video",
+  youtubeDialogDescription: "Paste a YouTube video URL or ID.",
+  youtubeInputPlaceholder: "https://youtube.com/watch?v=...",
+  youtubeVideoTitle: "YouTube video",
 };

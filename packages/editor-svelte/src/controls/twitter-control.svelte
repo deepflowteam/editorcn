@@ -73,8 +73,8 @@
         {...props}
         active={active.current}
         class={className}
-        title="Embed Tweet"
-        aria-label="Embed Tweet"
+        title={context.labels.twitterControlLabel}
+        aria-label={context.labels.twitterControlLabel}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -91,24 +91,24 @@
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
-      <DialogTitle>Embed Tweet</DialogTitle>
-      <DialogDescription>Paste a tweet URL or ID.</DialogDescription>
+      <DialogTitle>{context.labels.twitterControlLabel}</DialogTitle>
+      <DialogDescription>{context.labels.twitterDialogDescription}</DialogDescription>
     </DialogHeader>
     <Input
       bind:value={url}
       {oninput}
       onblur={() => (touched = true)}
-      placeholder="https://x.com/user/status/..."
+      placeholder={context.labels.twitterInputPlaceholder}
       aria-invalid={showError}
       {onkeydown}
     />
     {#if showError}
       <p class="rte-input-error" role="alert">
-        That doesn't look like a valid tweet URL or ID.
+        {context.labels.twitterInvalidUrl}
       </p>
     {/if}
     <DialogFooter>
-      <DialogClose>Cancel</DialogClose>
+      <DialogClose>{context.labels.dialogCancelLabel}</DialogClose>
       <button
         type="button"
         disabled={!url}
@@ -119,7 +119,7 @@
           }
         }}
       >
-        Insert
+        {context.labels.dialogInsertLabel}
       </button>
     </DialogFooter>
   </DialogContent>
