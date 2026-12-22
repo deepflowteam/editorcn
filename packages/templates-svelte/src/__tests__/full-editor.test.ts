@@ -23,6 +23,7 @@ describe("full-editor template", () => {
       "Embed YouTube video",
       "Embed Tweet",
       "Callout",
+      "Embed",
       "Insert table",
       "Markdown",
       "Undo",
@@ -51,6 +52,7 @@ describe("full-editor template", () => {
         "twitter",
         "characterCount",
         "callout",
+        "embed",
         "table",
         "mention",
       ])

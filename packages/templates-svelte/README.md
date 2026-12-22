@@ -15,8 +15,9 @@ The package is private. Each template folder is meant to be published as a shadc
 | `simple-document-editor` | `SimpleDocumentEditor` | `initialTitle`, `initialContent`, `collaborators`, `path`, `onChange`, `onTitleChange`, `onShare`, `class`                                                               |
 | `full-editor`            | `FullEditor`           | `content`, `placeholder`, `markdownFilename`, `searchUsers`, `variant`, `onChange`, `class`                                                                              |
 | `comment-box`            | `CommentBox`           | `title`, `currentUser`, `users`, `initialComments`, `placeholder`, `onPost(content, parentId?)` (may return the saved id), `onReact(id, emoji)`, `onDelete(id)`, `class` |
+| `collaborative-notes`    | `CollaborativeNotes`   | `roomId`, `publicApiKey` or `authEndpoint` (and other Liveblocks client options), `user`, `initialContent`, `placeholder`, `titlePlaceholder`, `onShare`, `class`        |
 
-Each folder's `index.ts` exports the component and its types (`RichTextFieldProps`, `EmailComposerProps`/`EmailMessage`, `NotePageProps`/`Note`, `FullBlockEditorProps`, `DocumentCollaborator`/`SimpleDocumentEditorProps`, `FullEditorProps`, and `CommentAuthor`/`CommentBoxProps`/`CommentItem`/`CommentReaction`/`CommentReply`).
+Each folder's `index.ts` exports the component and its types (`RichTextFieldProps`, `EmailComposerProps`/`EmailMessage`, `NotePageProps`/`Note`, `FullBlockEditorProps`, `DocumentCollaborator`/`SimpleDocumentEditorProps`, `FullEditorProps`, `CollaborativeNotesProps`, and `CommentAuthor`/`CommentBoxProps`/`CommentItem`/`CommentReaction`/`CommentReply`).
 
 ```svelte
 <script lang="ts">

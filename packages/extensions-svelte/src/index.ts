@@ -13,6 +13,8 @@ export type {
 } from "./callout";
 export { default as CalloutToolbar } from "./callout/toolbar.svelte";
 export { CodeBlock, CODE_BLOCK_LANGUAGES } from "./code-block";
+export { Embed, embedSlashCommandItem } from "./embed";
+export type { EmbedAttributes, EmbedOptions } from "./embed";
 export {
   ImagePlaceholder,
   imagePlaceholderSlashCommandItem,
@@ -115,3 +117,16 @@ export type {
   AiTransport,
   FetchTransportOptions,
 } from "./ai";
+export {
+  COLLABORATION_COLORS,
+  createGuestUser,
+  getInitials,
+  useCollaboration,
+  useCollaborationRoom,
+  usePresence,
+} from "./collaboration";
+export type { CollaborationOptions, CollaborationUser } from "./collaboration";
+export { default as CollaborationRoom } from "./collaboration/room.svelte";
+export type { CollaborationRoomProps } from "./collaboration/room.svelte";
+export { default as CollaboratorAvatars } from "./collaboration/avatars.svelte";
+export type { CollaboratorAvatarsProps } from "./collaboration/avatars.svelte";

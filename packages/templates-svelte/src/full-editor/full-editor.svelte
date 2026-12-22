@@ -29,6 +29,7 @@
   import AiMenu from "@editorcn/extensions-svelte/ai/menu.svelte";
   import { Callout } from "@editorcn/extensions-svelte/callout";
   import { CodeBlock } from "@editorcn/extensions-svelte/code-block";
+  import { Embed } from "@editorcn/extensions-svelte/embed";
   import {
     ImagePlaceholder,
     ResizableImage,
@@ -99,6 +100,7 @@
       Placeholder.configure({ placeholder: options.placeholder }),
       CharacterCount,
       CodeBlock,
+      Embed,
       Callout,
       Mermaid,
       Table.configure({ resizable: true }),

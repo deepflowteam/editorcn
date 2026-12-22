@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { JSONContent } from "@tiptap/core";
 
+  import { CollaborativeNotes } from "../src/collaborative-notes";
   import { CommentBox } from "../src/comment-box";
   import { EmailComposer } from "../src/email-composer";
   import { FullBlockEditor } from "../src/full-block-editor";
@@ -29,7 +30,14 @@
     "simple-document-editor",
     "full-editor",
     "comment-box",
+    "collaborative-notes",
   ] as const;
+
+  // `npx liveblocks dev -c "pnpm playground"` sets both for a local server.
+  const LIVEBLOCKS_KEY: string | undefined = import.meta.env.VITE_LIVEBLOCKS_PUBLIC_KEY;
+  const LIVEBLOCKS_URL: string | undefined = import.meta.env.VITE_LIVEBLOCKS_BASE_URL;
+  const LIVEBLOCKS_ROOM =
+    new URLSearchParams(location.search).get("room") ?? "editorcn-playground";
 
   type Choice = (typeof TEMPLATES)[number] | "all";
 
@@ -190,6 +198,27 @@
         markdownFilename="editorcn.md"
         searchUsers={searchPeople}
       />
+    </section>
+  {/if}
+
+  {#if shows("collaborative-notes")}
+    <section id="collaborative-notes" class="flex flex-col gap-2">
+      <h2 class="text-sm font-medium">Collaborative notes</h2>
+      {#if LIVEBLOCKS_KEY}
+        <CollaborativeNotes
+          class="h-[34rem]"
+          baseUrl={LIVEBLOCKS_URL}
+          initialContent="<p>This page is live. Open it in a second tab and edit together.</p><p></p>"
+          onShare={() => log("Share clicked")}
+          publicApiKey={LIVEBLOCKS_KEY}
+          roomId={LIVEBLOCKS_ROOM}
+        />
+      {:else}
+        <p class="text-muted-foreground rounded-xl border border-dashed p-4 text-sm">
+          Set <code>VITE_LIVEBLOCKS_PUBLIC_KEY</code>, or run
+          <code>npx liveblocks dev -c "pnpm playground"</code>.
+        </p>
+      {/if}
     </section>
   {/if}
 

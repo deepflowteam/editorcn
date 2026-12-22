@@ -45,6 +45,7 @@ describe("full-block-editor template", () => {
     ).toStrictEqual(
       expect.arrayContaining([
         "slashCommand",
+        "embed",
         "markdown",
         "pasteCleanup",
         "mermaid",
@@ -69,7 +70,14 @@ describe("full-block-editor template", () => {
   it("builds the slash menu with the extension items", () => {
     const ids = createSlashItems("notes.md").map((item) => item.id);
     expect(ids).toStrictEqual(
-      expect.arrayContaining(["image", "table", "callout", "toggle", "mermaid"])
+      expect.arrayContaining([
+        "image",
+        "table",
+        "callout",
+        "embed",
+        "toggle",
+        "mermaid",
+      ])
     );
     expect(new Set(ids).size).toBe(ids.length);
   });

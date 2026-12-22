@@ -25,6 +25,8 @@
     calloutSlashCommandItem,
     CalloutToolbar,
     CodeBlock,
+    Embed,
+    embedSlashCommandItem,
     Emoji,
     EmojiToolbar,
     getMarkdownSlashCommandItems,
@@ -47,6 +49,7 @@
     toggleSlashCommandItem,
   } from "../src/index";
   import ToolbarProvider from "../src/core/toolbar-provider.svelte";
+  import EmbedToolbar from "../src/embed/toolbar.svelte";
   import { aiDemoTransport } from "./ai-demo-transport";
 
   let dark = $state(false);
@@ -94,6 +97,7 @@
       TaskList,
       TaskItem.configure({ nested: true }),
       CodeBlock,
+      Embed,
       Callout,
       Toggle,
       Mermaid,
@@ -106,6 +110,7 @@
           imagePlaceholderSlashCommandItem,
           tableSlashCommandItem,
           calloutSlashCommandItem,
+          embedSlashCommandItem,
           toggleSlashCommandItem,
           mermaidSlashCommandItem,
           ...getMarkdownSlashCommandItems("document.md"),
@@ -135,6 +140,7 @@
     <div class="flex flex-wrap items-center gap-1 rounded-lg border border-border p-1">
       <AiToolbar />
       <CalloutToolbar />
+      <EmbedToolbar />
       <TableToolbar />
       <ImagePlaceholderToolbar />
       <MermaidToolbar />

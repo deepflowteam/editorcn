@@ -2,6 +2,7 @@
   import { RichTextEditor } from "@editorcn/editor-svelte";
   import AiToolbar from "@editorcn/extensions-svelte/ai/toolbar.svelte";
   import CalloutToolbar from "@editorcn/extensions-svelte/callout/toolbar.svelte";
+  import EmbedToolbar from "@editorcn/extensions-svelte/embed/toolbar.svelte";
   import ImagePlaceholderToolbar from "@editorcn/extensions-svelte/image-placeholder/toolbar.svelte";
   import MarkdownToolbar from "@editorcn/extensions-svelte/markdown/toolbar.svelte";
   import MermaidToolbar from "@editorcn/extensions-svelte/mermaid/toolbar.svelte";
@@ -69,6 +70,7 @@
   {/if}
   <RichTextEditor.ControlsGroup>
     <CalloutToolbar {editor} />
+    <EmbedToolbar {editor} />
     <ImagePlaceholderToolbar {editor} />
     <TableToolbar {editor} />
     <MermaidToolbar {editor} />

@@ -61,8 +61,16 @@ export const svelteRegistryUrl = (name: string, preset?: string) =>
 const svelteRanges: Record<string, string> = {
   "@lucide/svelte": ">=1.0.0 <2.0.0",
   "@tiptap/extension-bubble-menu": ">=3.0.0 <4",
+  "@tiptap/y-tiptap": "^3.0.2",
   "bits-ui": "^2.0.0",
   "tailwind-variants": ">=3.2.2 <5",
+  "y-protocols": "^1.0.6",
+};
+
+// Packages an item needs but never imports: peers of its dependencies, which
+// not every package manager installs.
+const svelteExtras: Record<string, string[]> = {
+  collaboration: ["@tiptap/y-tiptap", "y-protocols"],
 };
 
 // The React items' extra dependencies that make no sense for Svelte.
@@ -383,7 +391,7 @@ const resolveDependencies = (
   react: Item | undefined
 ) => {
   const names = new Set(
-    specifiers
+    [...specifiers, ...(svelteExtras[name] ?? [])]
       .filter(isBare)
       .map(packageName)
       .filter((entry) => !scaffold.some((pattern) => pattern.test(entry)))

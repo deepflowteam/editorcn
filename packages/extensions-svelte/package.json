@@ -2,7 +2,7 @@
   "name": "@editorcn/extensions-svelte",
   "version": "0.1.0",
   "private": true,
-  "description": "Svelte port of @editorcn/extensions: AI, callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap.",
+  "description": "Svelte port of @editorcn/extensions: AI, callout, code block, collaboration, embed, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -29,11 +29,15 @@
   },
   "devDependencies": {
     "@editorcn/config": "workspace:*",
+    "@liveblocks/client": "3.25.2",
+    "@liveblocks/yjs": "3.25.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.1.18",
     "@testing-library/svelte": "^5.4.2",
     "@tiptap/core": "^3.30.5",
     "@tiptap/extension-code-block": "^3.30.5",
+    "@tiptap/extension-collaboration": "3.30.5",
+    "@tiptap/extension-collaboration-caret": "3.30.5",
     "@tiptap/extension-color": "^3.30.5",
     "@tiptap/extension-highlight": "^3.30.5",
     "@tiptap/extension-image": "^3.30.5",
@@ -51,6 +55,7 @@
     "@tiptap/pm": "^3.30.5",
     "@tiptap/starter-kit": "^3.30.5",
     "@tiptap/suggestion": "^3.30.5",
+    "@tiptap/y-tiptap": "^3.0.7",
     "happy-dom": "^21.0.4",
     "mermaid": "^11.17.2",
     "prettier": "^3.9.10",
@@ -61,7 +66,9 @@
     "tw-animate-css": "^1.3.4",
     "typescript": "catalog:",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "y-protocols": "^1.0.6",
+    "yjs": "^13.6.33"
   },
   "peerDependencies": {
     "@tiptap/core": ">=3.0.0 <4",

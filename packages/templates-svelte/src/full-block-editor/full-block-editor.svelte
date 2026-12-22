@@ -26,6 +26,7 @@
   import AiMenu from "@editorcn/extensions-svelte/ai/menu.svelte";
   import { Callout } from "@editorcn/extensions-svelte/callout";
   import { CodeBlock } from "@editorcn/extensions-svelte/code-block";
+  import { Embed } from "@editorcn/extensions-svelte/embed";
   import {
     ImagePlaceholder,
     ResizableImage,
@@ -98,6 +99,7 @@
       TaskList,
       TaskItem.configure({ nested: true }),
       CodeBlock,
+      Embed,
       Callout,
       Toggle,
       Mermaid,

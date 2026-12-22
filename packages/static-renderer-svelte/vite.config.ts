@@ -14,5 +14,8 @@ export default defineConfig({
   test: {
     environment: "happy-dom",
     include: ["src/**/*.test.ts"],
+    // `embed.test.ts` imports an extension from source, whose icons are
+    // `.svelte` files in a package this one does not depend on.
+    server: { deps: { inline: ["@lucide/svelte"] } },
   },
 });

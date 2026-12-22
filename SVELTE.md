@@ -8,9 +8,9 @@ This fork of [shadcn-labs/editorcn](https://github.com/shadcn-labs/editorcn) (MI
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | `packages/editor-svelte`                         | Port of `packages/editor` (toolbar editor), on bits-ui                                                                       |
 | `packages/block-editor-svelte`                   | Port of `packages/block-editor` (drag handle, slash command, bubble menu, bottom bar)                                        |
-| `packages/extensions-svelte`                     | Port of `packages/extensions` (all 10 extensions), with `SvelteNodeViewRenderer`, the counterpart of `ReactNodeViewRenderer` |
+| `packages/extensions-svelte`                     | Port of `packages/extensions` (all 13 extensions), with `SvelteNodeViewRenderer`, the counterpart of `ReactNodeViewRenderer` |
 | `packages/static-renderer-svelte`                | Port of `packages/static-renderer` (read-only rendering of editor content)                                                   |
-| `packages/templates-svelte`                      | Ports of the 7 templates in `apps/web/src/components/templates`, on shadcn-svelte components                                 |
+| `packages/templates-svelte`                      | Ports of the 8 templates in `apps/web/src/components/templates`, on shadcn-svelte components                                 |
 | `scripts/preset-svelte.ts`                       | Svelte preprocessor that inlines preset slots (`ec-*`) in `.svelte` files                                                    |
 | `scripts/inline-presets-dist.ts`                 | Inlines slots left in the `.d.ts` files that `svelte-package` writes                                                         |
 | `scripts/registry/svelte.ts`, `svelte-verify.ts` | Build and verify `apps/web/public/r/svelte/` (one item per React item, every preset); run by `pnpm build:registry`           |
@@ -61,7 +61,7 @@ Every day `upstream-sync.yml` fetches upstream `main`. When there are new commit
 
 To process one:
 
-1. Merge it, resolving conflicts if the workflow reported any. Upstream files should merge as-is; conflicts usually come from `pnpm-lock.yaml` (re-run `pnpm install`) or `scripts/presets.ts` / `scripts/registry/build.ts`, which this fork extends.
+1. Merge it, resolving conflicts if the workflow reported any. Upstream files should merge as-is; conflicts usually come from `pnpm-lock.yaml` (take this fork's lockfile, then run `pnpm install --no-frozen-lockfile`) or `scripts/presets.ts` / `scripts/registry/build.ts`, which this fork extends.
 2. For each file under **Mirror in the Svelte port**, apply the same change to its counterpart. **No Svelte counterpart found** means a new or renamed React file: port it.
 3. Under **Shared presets and CSS**: the Svelte components use the same slots and CSS, so check that new or renamed `ec-*` slots and `rte-*` / `block-editor-*` / `ext-*` hooks match.
 4. Run `pnpm build:registry` and commit `apps/web/public/r/svelte/`. CI fails when the committed registry is out of date.

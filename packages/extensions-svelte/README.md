@@ -1,6 +1,6 @@
 # @editorcn/extensions-svelte
 
-> **Work in progress.** A Svelte 5 port of [`@editorcn/extensions`](../extensions): AI, callout, code block, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap. The node views, toolbars and menus are Svelte components; the Tiptap extensions themselves are the same code as the React package, and the CSS is shared with it.
+> **Work in progress.** A Svelte 5 port of [`@editorcn/extensions`](../extensions): AI, callout, code block, collaboration, embed, emoji, image placeholder, markdown, mention, mermaid, paste cleanup, table and toggle for Tiptap. The node views, toolbars and menus are Svelte components; the Tiptap extensions themselves are the same code as the React package, and the CSS is shared with it.
 
 Like the React package, it is private and consumed from source (`exports` point at `src/`); users install the extensions as shadcn-svelte registry items (one per extension, `r/svelte/<name>.json`).
 
@@ -40,6 +40,34 @@ npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/edit
 ```
 
 The files install under your `components` alias (`extensions/callout/…`) and only use relative imports, so any alias setup works. Each item also adds its CSS (`style.css` next to the code) and its animations to your stylesheet. Presets: `r/svelte/presets/<compact|sharp|soft>/callout.json`.
+
+## Collaboration
+
+`Collaboration` runs on [Liveblocks](https://liveblocks.io), like the React extension, but on its framework-free packages (`@liveblocks/client`, `@liveblocks/yjs`) because `@liveblocks/react-tiptap` needs React. Both versions store the document the same way.
+
+```svelte
+<!-- page.svelte -->
+<CollaborationRoom publicApiKey="pk_…" roomId="notes" user={{ name: "Ada" }}>
+  <Editor />
+</CollaborationRoom>
+```
+
+```svelte
+<!-- editor.svelte -->
+<script lang="ts">
+  const collaboration = useCollaboration({ initialContent: "<p>Hello</p>", user: { name: "Ada" } });
+  const editor = createEditor({
+    extensions: [StarterKit.configure({ undoRedo: false }), collaboration],
+  });
+</script>
+
+<CollaboratorAvatars />
+<BlockEditor.Root editor={editor.current} />
+```
+
+- Turn off StarterKit's `undoRedo`: the extension brings its own, which undoes only your changes.
+- `usePresence()` returns `others`, `self` and `status` as reactive getters, and `useCollaborationRoom()` the Liveblocks room, for storage and events of your own. They replace `@liveblocks/react`'s hooks. Call them, and `useCollaboration`, inside a `CollaborationRoom` while the component initializes.
+- `useCollaboration` also takes a function (`() => options`) when the options are reactive.
 
 ## Building blocks
 
