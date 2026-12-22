@@ -13,6 +13,8 @@ export type {
 } from "./callout";
 export { CalloutToolbar } from "./callout/toolbar";
 export { CodeBlock, CODE_BLOCK_LANGUAGES } from "./code-block";
+export { Embed, embedSlashCommandItem } from "./embed";
+export type { EmbedAttributes, EmbedOptions } from "./embed";
 export {
   ImagePlaceholder,
   imagePlaceholderSlashCommandItem,
@@ -113,3 +115,17 @@ export type {
   AiTransport,
   FetchTransportOptions,
 } from "./ai";
+export {
+  COLLABORATION_COLORS,
+  CollaborationRoom,
+  CollaboratorAvatars,
+  createGuestUser,
+  getInitials,
+  useCollaboration,
+} from "./collaboration";
+export type {
+  CollaborationOptions,
+  CollaborationRoomProps,
+  CollaborationUser,
+  CollaboratorAvatarsProps,
+} from "./collaboration";
